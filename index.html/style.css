@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ==========================================================================
+   PALETA ULTRA-CLEAN (Design System)
+   ========================================================================== */
+:root {
+    --bg-main: #ffffff;           /* Branco Absoluto */
+    --bg-card: #f8fafc;           /* Cinza Claro Soft (Slate-50) */
+    --border-color: #0568e9;      /* Cinza de Linha Discreto (Slate-200) */
+    --text-main: #0f172a;         /* Azul Escuro Quase Preto (Slate-900) */
+    --text-muted: #030303;        /* Cinza Neutro para subtítulos */
+    --accent-blue: #1d4ed8;       /* Azul Escuro Royal (Foco e Botões) */
+    --glow: 0 0 0 4px rgba(29, 78, 216, 0.12);
+    --transition: all 0.15s ease-in-out;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   REUSO SÊNIOR: INPUTS E CARDS COM O MESMO DNA MÍNIMO
+   ========================================================================== */
+.custom-input, .card-custom-style {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+    transition: var(--transition);
+    outline: none;
+}
+
+.card-custom-style { width: 18rem; border-radius: 6px; border-color: transparent !important; }
+.custom-input::placeholder { color: var(--text-muted) !important; }
+
+/* O Efeito de Foco "Clean": Apenas troca a borda e joga o brilho sutil */
+.custom-input:focus, .card-custom-style:focus, .card-custom-style:hover {
+    background-color: var(--bg-main) !important;
+    border-color: var(--accent-blue) !important;
+    box-shadow: var(--glow) !important;
+}
+
+/* ==========================================================================
+   COMPONENTES SIMPLIFICADOS (Menos é Mais)
+   ========================================================================== */
+header {
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Utilitários Gerais Substituindo Seções Pesadas */
+.text-white, .text-success, .text-secondary { color: var(--text-main) !important; }
+.text-muted, .text-white-50 { color: var(--text-muted) !important; }
+.hero { background: none; }
+.hero-tagline { color: var(--accent-blue) !important; }
+
+/* Botões Sólidos e Limpos */
+.btn-submit-custom, .btn-success, .btn-success-gradient, .highlight-box {
+    background: var(--text-main) !important; /* Botão Primário usa o Azul Escuro da marca */
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 6px;
+    transition: var(--transition);
+}
+
+.btn-light, .btn-outline-light {
+    background: var(--bg-main) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.btn-submit-custom:hover, .btn-success:hover, .btn-success-gradient:hover, .btn-light:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+/* Badges e Ajustes de Grid */
+.badge-tag, .bg-secondary-dark, .hero-highlights .highlight-item div {
+    background-color: var(--bg-card) !important;
+    color: var(--accent-blue) !important;
+    border: 1px solid var(--border-color) !important;
+}
