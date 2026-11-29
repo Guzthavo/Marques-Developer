@@ -1,403 +1,540 @@
 <!doctype html>
-<html lang="pt-br">
-  <head>
+<html lang="pt-BR">
+
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <title>Gustavo | Inteligência de Dados & Web Scraping para o Mercado de Turismo</title>
-    <meta name="description" content="Automação em Python aplicada ao turismo. Extração de tarifas de hotéis, monitoramento de passagens e análise de concorrência em tempo real para agências e plataformas de viagens.">
 
+    <meta name="description"
+        content="Conheça nossa escada de valor e solicite uma sessão estratégica para melhorar sua captação e conversão de leads.">
+
+    <meta name="theme-color" content="#0f172a">
+
+    <title>Estratégia de Vendas | Escada de Valor</title>
+
+    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-      :root {
-          --bg-main: #ffffff;           /* Branco Puro */
-          --bg-card: #f8fafc;           /* Cinza Claro Premium (Slate-50) */
-          --border-color: #e2e8f0;      /* Linha Cinza Fina (Slate-200) */
-          --text-main: #0f172a;         /* Azul Escuro (Slate-900) */
-          --text-muted: #64748b;        /* Cinza Neutro Subtítulos */
-          --accent-blue: #1d4ed8;       /* Azul Royal (Foco e Botões) */
-          --glow: 0 0 0 4px rgba(29, 78, 216, 0.1);
-          --transition: all 0.15s ease-in-out;
-      }
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
-      html {
-          scroll-behavior: smooth;     /* Scroll Suave nativo */
-      }
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" href="css/style.css">
 
-      body {
-          font-family: 'Inter', sans-serif;
-          background-color: var(--bg-main);
-          color: var(--text-main);
-          -webkit-font-smoothing: antialiased;
-      }
+    <!-- JavaScript personalizado -->
+    <script src="js/main.js" defer></script>
+</head>
 
-      .custom-input, .card-custom-style {
-          background-color: var(--bg-card) !important;
-          border: 1px solid var(--border-color) !important;
-          color: var(--text-main) !important;
-          transition: var(--transition);
-          outline: none;
-      }
+<body>
 
-      .card-custom-style { 
-          border-radius: 8px; 
-          box-shadow: none;
-      }
+    <!-- HERO -->
+    <header class="hero">
+        <div class="container">
+            <span class="badge text-bg-primary mb-3">Estratégia comercial</span>
 
-      .custom-input::placeholder { 
-          color: var(--text-muted) !important; 
-      }
+            <h1>Transforme oportunidades em clientes</h1>
 
-      .custom-input:focus, .card-custom-style:focus, .card-custom-style:hover {
-          background-color: var(--bg-main) !important;
-          border-color: var(--accent-blue) !important;
-          box-shadow: var(--glow) !important;
-      }
+            <p>
+                Uma jornada estruturada para atrair potenciais clientes,
+                entender suas necessidades e construir um processo comercial
+                mais eficiente.
+            </p>
 
-      header {
-          border-bottom: 1px solid var(--border-color);
-          background-color: rgba(255, 255, 255, 0.8);
-          backdrop-filter: blur(8px);
-      }
-
-      .highlight-box {
-          background-color: var(--bg-card);
-          border: 1px solid var(--border-color);
-          border-radius: 8px;
-      }
-
-      .btn-custom-primary {
-          background-color: var(--text-main) !important;
-          color: #ffffff !important;
-          border: none;
-          border-radius: 6px;
-          transition: var(--transition);
-      }
-
-      .btn-custom-primary:hover {
-          background-color: var(--accent-blue) !important;
-          transform: translateY(-1px);
-      }
-
-      .btn-custom-secondary {
-          background-color: transparent;
-          color: var(--text-main) !important;
-          border: 1px solid var(--border-color) !important;
-          border-radius: 6px;
-          transition: var(--transition);
-      }
-
-      .btn-custom-secondary:hover {
-          background-color: var(--bg-card);
-      }
-
-      .card-link-blue {
-          color: var(--accent-blue) !important;
-          font-weight: 500;
-          text-decoration: none;
-      }
-
-      .card-link-blue:hover {
-          text-decoration: underline;
-      }
-    </style>
-  </head>
-  
-  <body>
-
-    <header class="py-3 sticky-top">
-        <div class="container-lg">
-            <div class="d-flex justify-content-between align-items-center">
-                <div class="logo h3 m-0 fw-bold" style="color: var(--text-main);">GUSTAVO</div>
-                <nav class="d-none d-md-block">
-                    <ul class="nav">
-                        <li class="nav-item"><a href="#inicio" class="nav-link" style="color: var(--text-muted);">Início</a></li>
-                        <li class="nav-item"><a href="#solucoes" class="nav-link" style="color: var(--text-muted);">Soluções</a></li>
-                        <li class="nav-item"><a href="#sobre" class="nav-link" style="color: var(--text-muted);">Sobre</a></li>
-                        <li class="nav-item"><a href="#diferenciais" class="nav-link" style="color: var(--text-muted);">Diferenciais</a></li>
-                        <li class="nav-item"><a href="#contato" class="nav-link" style="color: var(--text-muted);">Contato</a></li>
-                    </ul>
-                </nav>
-                <a href="#contato" class="btn btn-custom-secondary btn-sm fw-medium">Solicitar Orçamento</a>
-            </div>
+            <a class="btn btn-primary btn-lg mt-4 px-4" href="#escada">
+                Conheça a estratégia
+                <i class="bi bi-arrow-down ms-1"></i>
+            </a>
         </div>
     </header>
-    
-    <section id="inicio" class="text-center py-5">
-        <div class="container-lg py-5">
-            <h1 class="display-4 fw-bold" style="color: var(--text-main);">Inteligência de Dados e <br>Automação para o <span style="color: var(--accent-blue);">Mercado de Turismo</span></h1>
-            <p class="lead col-md-8 mx-auto my-4" style="color: var(--text-muted);">Desenvolvo robôs em Python e soluções de Web Scraping sob medida para agências de viagens, redes de hotelaria e plataformas de turismo dominarem o mercado através de dados.</p>
-            <div class="d-flex justify-content-center gap-3">
-                <a href="#contato" class="btn btn-custom-primary btn-lg px-4">Iniciar Projeto Piloto</a>
-                <a href="#solucoes" class="btn btn-custom-secondary btn-lg px-4">Ver Soluções ↓</a>
-            </div>
-        </div>
-    </section>
 
-    <div class="container text-center my-5">
-      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-3">
-        <div class="col">
-            <div class="p-3 highlight-box">
-                <strong class="d-block" style="color: var(--text-main);">Monitoramento Real-time</strong>
-                <span class="small" style="color: var(--text-muted);">Tarifas e passagens</span>
-            </div>
-        </div>
-        <div class="col">
-            <div class="p-3 highlight-box">
-                <strong class="d-block" style="color: var(--text-main);">Dados Otimizados</strong>
-                <span class="small" style="color: var(--text-muted);">Insights comerciais</span>
-            </div>
-        </div>
-        <div class="col">
-            <div class="p-3 highlight-box">
-                <strong class="d-block" style="color: var(--text-main);">Arquitetura Robusta</strong>
-                <span class="small" style="color: var(--text-muted);">Escala global em nuvem</span>
-            </div>
-        </div>
-        <div class="col">
-            <div class="p-3 highlight-box">
-                <strong class="d-block" style="color: var(--text-main);">Vantagem Comercial</strong>
-                <span class="small" style="color: var(--text-muted);">Preços sempre competitivos</span>
-            </div>
-        </div>
-      </div>
-    </div>
+    <main>
 
-    <div class="container text-center my-5 pt-4" id="solucoes">
-      <div class="max-width-md mx-auto">
-          <span class="badge bg-light border fw-medium px-3 py-1 mb-2" style="color: var(--accent-blue); border-color: var(--border-color) !important;">Soluções</span>
-          <h3 class="fw-bold mt-2" style="color: var(--text-main);">Soluções de Inteligência que geram Lucro</h3>
-          <p class="col-md-8 mx-auto" style="color: var(--text-muted);">Extraia, organize e monitore as informações mais valiosas da web de forma totalmente automatizada.</p>
-      </div>
-    </div>
+        <!-- ESCADA DE VALOR -->
+        <section id="escada" class="container py-5">
 
-    <section class="py-3">
-        <div class="container-lg">
-            <div class="d-flex justify-content-center gap-4 flex-wrap">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Nossa escada de valor</h2>
 
-                <div class="card card-custom-style" style="width: 22rem;" tabindex="0">
-                  <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=400&q=80" loading="lazy" class="card-img-top border-bottom" alt="Monitoramento de Mercado">
-                  <div class="card-body d-flex flex-column justify-content-between">
-                    <div>
-                      <h5 class="card-title fw-bold mb-2" style="color: var(--text-main);">Monitoramento de Turismo</h5>
-                      <p class="card-text small" style="color: var(--text-muted);">Robôs especializados em Web Scraping para monitorar tarifas de concorrentes, oscilações de passagens aéreas e dados hoteleiros diariamente.</p>
+                <p class="section-description">
+                    Quatro etapas para levar o potencial cliente do primeiro
+                    contato à solução completa.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- ETAPA 1 -->
+                <div class="col-md-6 col-xl-3">
+                    <article class="funnel-card">
+
+                        <span class="step-label">ETAPA 01 · ATRAÇÃO</span>
+
+                        <div class="icon-box free">
+                            <i class="bi bi-gift"></i>
+                        </div>
+
+                        <h3>Isca gratuita</h3>
+
+                        <p>
+                            Um material prático para ajudar você a identificar
+                            oportunidades de melhoria no processo comercial.
+                        </p>
+
+                        <div class="price">Gratuito</div>
+
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill"></i> Checklist inicial</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Mapa de automação</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Primeiro contato</li>
+                        </ul>
+
+                        <a class="btn btn-outline-success w-100" href="#aplicacao">
+                            Quero começar
+                        </a>
+
+                    </article>
+                </div>
+
+                <!-- ETAPA 2 -->
+                <div class="col-md-6 col-xl-3">
+                    <article class="funnel-card">
+
+                        <span class="step-label">ETAPA 02 · CONSIDERAÇÃO</span>
+
+                        <div class="icon-box entry">
+                            <i class="bi bi-clipboard-data"></i>
+                        </div>
+
+                        <h3>Oferta de entrada</h3>
+
+                        <p>
+                            Uma análise objetiva para entender o cenário atual
+                            e priorizar as próximas ações.
+                        </p>
+
+                        <div class="price">R$ 47–197</div>
+
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill"></i> Auditoria em vídeo</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Diagnóstico inicial</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Plano de ação</li>
+                        </ul>
+
+                        <a class="btn btn-outline-primary w-100" href="#aplicacao">
+                            Solicitar análise
+                        </a>
+
+                    </article>
+                </div>
+
+                <!-- ETAPA 3 -->
+                <div class="col-md-6 col-xl-3">
+                    <article class="funnel-card highlight">
+
+                        <span class="badge-popular">SERVIÇO PRINCIPAL</span>
+
+                        <div class="icon-box core">
+                            <i class="bi bi-window"></i>
+                        </div>
+
+                        <h3>Landing page</h3>
+
+                        <p>
+                            Uma página estratégica para apresentar sua oferta
+                            e transformar visitantes em oportunidades comerciais.
+                        </p>
+
+                        <div class="price">Sob consulta</div>
+
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill"></i> Página responsiva</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Integração com CRM</li>
+                            <li><i class="bi bi-check-circle-fill"></i> WhatsApp e e-mail</li>
+                        </ul>
+
+                        <a class="btn btn-primary w-100" href="#aplicacao">
+                            Quero uma landing page
+                        </a>
+
+                    </article>
+                </div>
+
+                <!-- ETAPA 4 -->
+                <div class="col-md-6 col-xl-3">
+                    <article class="funnel-card">
+
+                        <span class="step-label">ETAPA 04 · RECORRÊNCIA</span>
+
+                        <div class="icon-box premium">
+                            <i class="bi bi-robot"></i>
+                        </div>
+
+                        <h3>Automação premium</h3>
+
+                        <p>
+                            Estrutura contínua para organizar contatos,
+                            automatizar tarefas e acompanhar oportunidades.
+                        </p>
+
+                        <div class="price">Mensal</div>
+
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill"></i> Chatbot com IA</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Recuperação de oportunidades</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Nutrição e manutenção</li>
+                        </ul>
+
+                        <a class="btn btn-outline-dark w-100" href="#aplicacao">
+                            Conversar sobre automação
+                        </a>
+
+                    </article>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ESTRATÉGIA -->
+        <section class="strategy-section">
+
+            <div class="container">
+
+                <div class="text-center mb-5">
+                    <h2 class="section-title text-white">
+                        Como a estratégia funciona
+                    </h2>
+
+                    <p class="text-white-50 mb-0">
+                        Uma jornada simples, com cada etapa cumprindo um papel.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-md-4">
+                        <div class="strategy-box">
+                            <i class="bi bi-megaphone"></i>
+                            <h4 class="mt-3">Atrair</h4>
+                            <p>
+                                Oferecer conteúdo útil para despertar o interesse
+                                e iniciar um relacionamento.
+                            </p>
+                        </div>
                     </div>
-                    <ul class="list-group list-group-flush border-top border-bottom my-3" style="border-color: var(--border-color) !important;">
-                      <li class="list-group-item bg-transparent small border-0 px-0" style="color: var(--text-main);"><i class="bi bi-check2 text-primary me-2"></i>Acompanhamento em tempo real</li>
-                      <li class="list-group-item bg-transparent small border-0 pt-0 px-0" style="color: var(--text-main);"><i class="bi bi-check2 text-primary me-2"></i>Histórico estruturado de tarifas</li>
-                    </ul>
-                    <a href="#contato" class="btn btn-custom-secondary btn-sm w-100">Quero esta solução</a>
-                  </div>
-                </div>
 
-                <div class="card card-custom-style" style="width: 22rem;" tabindex="0">
-                  <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80" loading="lazy" class="card-img-top border-bottom" alt="Geração de Leads">
-                  <div class="card-body d-flex flex-column justify-content-between">
-                    <div>
-                      <h5 class="card-title fw-bold mb-2" style="color: var(--text-main);">Geração de Leads B2B</h5>
-                      <p class="card-text small" style="color: var(--text-muted);">Mapeamento automáticco de agências parceiras, operadoras e contatos qualificados do setor de turismo prontos para abordagem comercial.</p>
+                    <div class="col-md-4">
+                        <div class="strategy-box">
+                            <i class="bi bi-funnel"></i>
+                            <h4 class="mt-3">Converter</h4>
+                            <p>
+                                Entender o contexto do potencial cliente
+                                e apresentar a solução adequada.
+                            </p>
+                        </div>
                     </div>
-                    <ul class="list-group list-group-flush border-top border-bottom my-3" style="border-color: var(--border-color) !important;">
-                      <li class="list-group-item bg-transparent small border-0 px-0" style="color: var(--text-main);"><i class="bi bi-check2 text-primary me-2"></i>Bases de dados higienizadas</li>
-                      <li class="list-group-item bg-transparent small border-0 pt-0 px-0" style="color: var(--text-main);"><i class="bi bi-check2 text-primary me-2"></i>Eliminação de prospecção manual</li>
-                    </ul>
-                    <a href="#contato" class="btn btn-custom-secondary btn-sm w-100">Quero esta solução</a>
-                  </div>
-                </div>
-                  
-                <div class="card card-custom-style" style="width: 22rem;" tabindex="0">
-                  <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=400&q=80" loading="lazy" class="card-img-top border-bottom" alt="Dashboards Analíticos">
-                  <div class="card-body d-flex flex-column justify-content-between">
-                    <div>
-                      <h5 class="card-title fw-bold mb-2" style="color: var(--text-main);">Dashboards Analíticos</h5>
-                      <p class="card-text small" style="color: var(--text-muted);">Transformação de dados brutos e volumosos de mercado em painéis visuais limpos e interativos para tomadas de decisão rápidas.</p>
+
+                    <div class="col-md-4">
+                        <div class="strategy-box">
+                            <i class="bi bi-arrow-repeat"></i>
+                            <h4 class="mt-3">Fidelizar</h4>
+                            <p>
+                                Manter o relacionamento com acompanhamento,
+                                melhorias e automações.
+                            </p>
+                        </div>
                     </div>
-                    <ul class="list-group list-group-flush border-top border-bottom my-3" style="border-color: var(--border-color) !important;">
-                      <li class="list-group-item bg-transparent small border-0 px-0" style="color: var(--text-main);"><i class="bi bi-check2 text-primary me-2"></i>Visualizações claras e executivas</li>
-                      <li class="list-group-item bg-transparent small border-0 pt-0 px-0" style="color: var(--text-main);"><i class="bi bi-check2 text-primary me-2"></i>Atualizações automáticas em tela</li>
-                    </ul>
-                    <a href="#contato" class="btn btn-custom-secondary btn-sm w-100">Quero esta solução</a>
-                  </div>
+
                 </div>
-
             </div>
-        </div>
-    </section>
+        </section>
 
-    <div class="container-lg my-5">
-        <div class="row p-3 rounded text-center text-md-start g-2 mx-auto style-row" style="background-color: var(--bg-card); border: 1px solid var(--border-color); max-width: 70rem;">
-            <div class="col-md-6 fw-semibold" style="color: var(--text-main);">Cada automação é personalizada para a sua regra de negócio.</div>
-            <div class="col-md-6 text-md-end" style="color: var(--text-muted);">Descreva sua necessidade técnica que eu construo o robô ideal.</div>
-        </div>
-    </div>
+        <!-- FORMULÁRIO -->
+        <section id="aplicacao" class="container py-5">
 
-    <section class="my-5" id="sobre">
-        <div class="container-lg" style="max-width: 72rem;">
-          <div class="row row-cols-1 row-cols-md-2 g-4">
-            
-            <div class="col">
-              <div class="card h-100 card-custom-style p-2" tabindex="0">
-                <div class="card-body">
-                  <h5 class="card-title fw-bold mb-2" style="color: var(--text-main);"><i class="bi bi-person-badge text-primary me-2"></i>Sobre Mim</h5>
-                  <h6 class="card-subtitle mb-3" style="color: var(--text-muted);">Nicho de Automação & Inteligência</h6>
-                  <p class="card-text small" style="color: var(--text-muted);">Desenvolvo sistemas inteligentes voltados a poupar tempo operacional e injetar previsibilidade em negócios de turismo. Foco total em engenharia de dados limpa, governança de informações e arquitetura escalável de ponta a ponta.</p>
+            <div class="row justify-content-center">
+
+                <div class="col-lg-8 col-xl-7">
+
+                    <div class="text-center mb-4">
+                        <h2 class="section-title">
+                            Vamos entender seu negócio?
+                        </h2>
+
+                        <p class="section-description">
+                            Responda às etapas abaixo para preparar uma conversa estratégica.
+                        </p>
+                    </div>
+
+                    <div class="application">
+
+                        <div class="application-header">
+                            <h3 class="h4 fw-bold mb-2">
+                                Formulário de aplicação
+                            </h3>
+
+                            <p>
+                                Leva poucos minutos. Suas respostas serão organizadas
+                                em uma mensagem para nosso atendimento.
+                            </p>
+                        </div>
+
+                        <div id="form-content" class="p-4 p-md-5">
+
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="step-label" id="step-label">ETAPA 1 DE 7</span>
+                                <span class="step-label" id="step-percent">14%</span>
+                            </div>
+
+                            <div class="progress mb-4">
+                                <div id="progress-bar" class="progress-bar" style="width:14%"></div>
+                            </div>
+
+                            <form id="lead-form" novalidate>
+
+                                <!-- ETAPA 1 -->
+                                <div class="form-step" data-step="1">
+
+                                    <h4 class="question mb-3">
+                                        Como podemos entrar em contato com você?
+                                    </h4>
+
+                                    <div class="mb-3">
+                                        <label class="form-label" for="nome">Seu nome</label>
+                                        <input class="form-control" id="nome" name="nome" autocomplete="name" required>
+                                    </div>
+
+                                    <div>
+                                        <label class="form-label" for="whatsapp">
+                                            WhatsApp com DDD
+                                        </label>
+
+                                        <input class="form-control" id="whatsapp" name="whatsapp" inputmode="tel"
+                                            autocomplete="tel" placeholder="(00) 00000-0000" required>
+                                    </div>
+
+                                </div>
+
+                                <!-- ETAPA 2 -->
+                                <div class="form-step" data-step="2" hidden>
+
+                                    <h4 class="question mb-3">
+                                        Qual é o nome da sua empresa?
+                                    </h4>
+
+                                    <div class="mb-3">
+                                        <label class="form-label" for="empresa">
+                                            Nome da empresa
+                                        </label>
+
+                                        <input class="form-control" id="empresa" name="empresa" required>
+                                    </div>
+
+                                    <div>
+                                        <label class="form-label" for="presenca">
+                                            Instagram ou site (se tiver)
+                                        </label>
+
+                                        <input class="form-control" id="presenca" name="presenca"
+                                            placeholder="@empresa ou https://...">
+                                    </div>
+
+                                </div>
+
+                                <!-- ETAPA 3 -->
+                                <div class="form-step" data-step="3" hidden>
+
+                                    <h4 class="question mb-3">
+                                        Qual situação mais se parece com a realidade da sua empresa?
+                                    </h4>
+
+                                    <label class="option-card">
+                                        <input type="radio" name="situacao"
+                                            value="Recebo leads dos anúncios, mas poucos são qualificados" required>
+                                        Recebo leads dos anúncios, mas poucos são qualificados
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input type="radio" name="situacao"
+                                            value="Dependo principalmente de indicações">
+                                        Dependo principalmente de indicações
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input type="radio" name="situacao"
+                                            value="Tenho contatos, mas falta automação e acompanhamento">
+                                        Tenho contatos, mas falta automação e acompanhamento
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input type="radio" name="situacao" value="Estou começando do zero">
+                                        Estou começando do zero
+                                    </label>
+
+                                </div>
+
+                                <!-- ETAPA 4 -->
+                                <div class="form-step" data-step="4" hidden>
+
+                                    <h4 class="question mb-3">
+                                        Quantos leads ou mensagens sua empresa recebe por semana?
+                                    </h4>
+
+                                    <label class="option-card">
+                                        <input type="radio" name="volume" value="Menos de 10 por semana" required>
+                                        Menos de 10 por semana
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input type="radio" name="volume" value="De 10 a 50 por semana">
+                                        De 10 a 50 por semana
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input type="radio" name="volume" value="Mais de 50 por semana">
+                                        Mais de 50 por semana
+                                    </label>
+
+                                </div>
+
+                                <!-- ETAPA 5 -->
+                                <div class="form-step" data-step="5" hidden>
+
+                                    <h4 class="question mb-3">
+                                        Qual é seu papel na empresa?
+                                    </h4>
+
+                                    <label class="option-card">
+                                        <input type="radio" name="papel" value="Proprietário(a) ou sócio(a)" required>
+                                        Proprietário(a) ou sócio(a)
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input type="radio" name="papel" value="Gerente ou diretor(a)">
+                                        Gerente ou diretor(a)
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input type="radio" name="papel" value="Estou pesquisando para outra pessoa">
+                                        Estou pesquisando para outra pessoa
+                                    </label>
+
+                                </div>
+
+                                <!-- ETAPA 6 -->
+                                <div class="form-step" data-step="6" hidden>
+
+                                    <h4 class="question mb-3">
+                                        Qual faixa de investimento considera possível neste momento?
+                                    </h4>
+
+                                    <label class="option-card">
+                                        <input type="radio" name="investimento" value="Até R$ 1.000" required>
+                                        Até R$ 1.000
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input type="radio" name="investimento" value="De R$ 1.500 a R$ 3.500">
+                                        De R$ 1.500 a R$ 3.500
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input type="radio" name="investimento" value="Acima de R$ 3.500">
+                                        Acima de R$ 3.500
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input type="radio" name="investimento" value="Ainda não sei">
+                                        Ainda não sei
+                                    </label>
+
+                                </div>
+
+                                <!-- ETAPA 7 -->
+                                <div class="form-step" data-step="7" hidden>
+
+                                    <h4 class="question mb-3">
+                                        Você tem disponibilidade para participar de uma sessão estratégica agendada?
+                                    </h4>
+
+                                    <label class="option-card">
+                                        <input type="radio" name="compromisso" value="Sim, tenho disponibilidade"
+                                            required>
+                                        Sim, tenho disponibilidade
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input type="radio" name="compromisso"
+                                            value="Não tenho disponibilidade neste momento">
+                                        Não tenho disponibilidade neste momento
+                                    </label>
+
+                                    <div class="form-text mt-3">
+                                        Ao enviar, você concorda em compartilhar essas
+                                        informações para que possamos retornar sobre sua solicitação.
+                                    </div>
+
+                                </div>
+
+                                <div id="form-error" class="alert alert-danger mt-3" role="alert" hidden></div>
+
+                                <div class="d-flex justify-content-between gap-3 mt-4">
+
+                                    <button type="button" id="back-button" class="btn btn-outline-secondary px-4"
+                                        disabled>
+                                        <i class="bi bi-arrow-left"></i> Voltar
+                                    </button>
+
+                                    <button type="button" id="next-button" class="btn btn-primary px-4">
+                                        Próxima etapa
+                                        <i class="bi bi-arrow-right"></i>
+                                    </button>
+
+                                </div>
+
+                            </form>
+                        </div>
+
+                        <!-- SUCESSO -->
+                        <div id="success-message" class="p-5 text-center" hidden>
+
+                            <i class="bi bi-check-circle-fill text-success display-3"></i>
+
+                            <h3 class="fw-bold mt-3">
+                                Solicitação preparada!
+                            </h3>
+
+                            <p class="text-secondary">
+                                Clique abaixo para enviar suas respostas pelo WhatsApp.
+                            </p>
+
+                            <a id="whatsapp-link" class="btn btn-success" href="#" target="_blank" rel="noopener">
+                                <i class="bi bi-whatsapp me-2"></i>
+                                Abrir WhatsApp
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <p class="small text-secondary text-center mt-3">
+                        As respostas não são armazenadas neste arquivo.
+                        O envio é feito por meio do WhatsApp configurado pelo responsável pelo site.
+                    </p>
+
                 </div>
-              </div>
             </div>
+        </section>
 
-            <div class="col">
-              <div class="card h-100 card-custom-style p-2" tabindex="0">
-                <div class="card-body">
-                  <h5 class="card-title fw-bold mb-2" style="color: var(--text-main);"><i class="bi bi-cpu text-primary me-2"></i>Tecnologias que Uso</h5>
-                  <h6 class="card-subtitle mb-3" style="color: var(--text-muted);">Ecossistema de Dados Profissional</h6>
-                  <p class="card-text small" style="color: var(--text-muted);">Domínio completo em Python, bibliotecas robustas de Web Scraping (Selenium, BeautifulSoup, Scrapy), tratamento estatístico e processamento de dados com Pandas e estruturação avançada de bancos de dados relacionais SQL.</p>
-                </div>
-              </div>
-            </div>
+    </main>
 
-          </div>
-
-          <div class="row mt-4 mx-auto">
-            <div class="card card-custom-style p-4 w-100" tabindex="0">
-              <div class="row align-items-center">
-                <div class="col-md-4">
-                  <h5 class="card-title fw-bold mb-2" style="color: var(--text-main);">
-                    <i class="bi bi-device-ssd text-primary me-2"></i>Compatibilidade & Integração
-                  </h5>
-                  <h6 class="card-subtitle mb-3" style="color: var(--text-muted);">Conectividade sem barreiras</h6>
-                </div>
-                <div class="col-md-8">
-                  <p class="card-text small m-0" style="color: var(--text-muted);">
-                    Minha experiência prévia com desenvolvimento web permite ir muito além de um simples script Python isolado. Possuo domínio em infraestrutura de servidores, arquitetura <strong>PHP</strong> e ecossistemas como <strong>WordPress e Joomla</strong>. Isso garante que as automações criadas se integrem perfeitamente aos sites, e-commerces e CRMs que sua agência ou plataforma já roda hoje, com total segurança e zero atrito.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-    </section>
-
-    <section id="diferenciais" class="py-5" style="background-color: var(--bg-card); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
-      <div class="container-lg">
-        
-        <div class="text-center mb-5">
-          <span class="badge bg-white border fw-medium px-3 py-1 mb-2" style="color: var(--accent-blue); border-color: var(--border-color) !important;">Diferenciais</span>
-          <h3 class="fw-bold mt-2" style="color: var(--text-main);">Por que confiar os dados da sua empresa a mim?</h3>
-          <p class="col-md-8 mx-auto" style="color: var(--text-muted);">Automação de processos exige responsabilidade técnica, segurança da informação e código robusto.</p>
-        </div>
-
-        <div class="row g-4 justify-content-center">
-          
-          <div class="col-12 col-md-4">
-            <div class="p-4 h-100 d-flex flex-column bg-white rounded-3 border" style="border-color: var(--border-color) !important;">
-              <div class="mb-3 text-primary"><i class="bi bi-mortarboard fs-2"></i></div>
-              <h5 class="fw-bold" style="color: var(--text-main);">Formação Técnica Sólida</h5>
-              <p class="small m-0" style="color: var(--text-muted);">
-                Graduado em <strong>Análise e Desenvolvimento de Sistemas</strong> com experiência prática anterior no ecossistema da <strong>Agência Nacional de Águas (ANA)</strong>. Essa base sólida garante que seus sistemas serão desenhados com arquitetura profissional desde o primeiro dia.
-              </p>
-            </div>
-          </div>
-
-          <div class="col-12 col-md-4">
-            <div class="p-4 h-100 d-flex flex-column bg-white rounded-3 border" style="border-color: var(--border-color) !important;">
-              <div class="mb-3 text-primary"><i class="bi bi-database-gear fs-2"></i></div>
-              <h5 class="fw-bold" style="color: var(--text-main);">Especialização: DBA, Cisco & AWS</h5>
-              <p class="small m-0" style="color: var(--text-muted);">
-                Aprimorando minhas soluções através da especialização em <strong>Administração de Banco de Dados (DBA) pelo SENAI</strong>, além de extensões acadêmicas em Ciência de Dados pela <strong>Cisco Networking Academy</strong> e computação em nuvem <strong>AWS</strong>.
-              </p>
-            </div>
-          </div>
-
-          <div class="col-12 col-md-4">
-            <div class="p-4 h-100 d-flex flex-column bg-white rounded-3 border" style="border-color: var(--border-color) !important;">
-              <div class="mb-3 text-primary"><i class="bi bi-terminal fs-2"></i></div>
-              <h5 class="fw-bold" style="color: var(--text-main);">Ambiente Nativo & Versionamento</h5>
-              <p class="small m-0" style="color: var(--text-muted);">
-                Desenvolvo em ambiente <strong>Linux</strong> utilizando versionamento profissional via <strong>Git, GitHub e GitLab</strong>. Como a imensa maioria dos servidores em nuvem rodam sob essa estrutura, seu código é construído nativamente com segurança, rastreabilidade e máxima estabilidade.
-              </p>
-            </div>
-          </div>
-
-        </div> 
-      </div>
-    </section>
-
-    <section class="py-5">
-      <div class="container-lg">
-        <div class="row p-4 rounded-3 align-items-center" style="background-color: var(--bg-card); border: 1px solid var(--border-color);">
-          <div class="col-lg-6 mb-3 mb-lg-0">
-            <h4 class="fw-bold m-0 mb-2" style="color: var(--text-main);">Bastidores & Conhecimento</h4>
-            <p class="m-0 small" style="color: var(--text-muted);">
-              Além de desenvolver, compartilho análises práticas no <strong>LinkedIn</strong> e gravo a construção de soluções em tecnologia no meu canal do <strong>YouTube</strong>, focando em comunicação clara e desmistificação de dados.
-            </p>
-          </div>
-          <div class="col-lg-6 text-lg-end d-flex gap-2 justify-content-lg-end flex-wrap">
-            <a href="SEU_LINK_DO_LINKEDIN" target="_blank" class="btn btn-custom-secondary btn-sm d-inline-flex align-items-center gap-2">
-              <i class="bi bi-linkedin text-primary"></i> Ler Artigos no LinkedIn
-            </a>
-            <a href="SEU_LINK_DO_YOUTUBE" target="_blank" class="btn btn-custom-secondary btn-sm d-inline-flex align-items-center gap-2">
-              <i class="bi bi-youtube text-danger"></i> Assistir no YouTube
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contato" class="py-5">
-      <div class="container-lg">
-        
-        <div class="p-4 rounded-3 d-flex flex-column flex-lg-row align-items-center justify-content-between gap-4" style="background-color: var(--bg-card); border: 1px solid var(--border-color);">
-          
-          <div class="d-flex align-items-center gap-3">
-            <div class="d-flex align-items-center justify-content-center rounded-circle text-primary" style="width: 60px; height: 60px; background-color: rgba(29,78,216,0.08); min-width: 60px;">
-              <i class="bi bi-envelope fs-3"></i>
-            </div>
-            <div>
-              <h3 class="h4 fw-bold m-0 mb-1" style="color: var(--text-main);">Contato</h3>
-              <p class="m-0" style="font-size: 0.95rem; color: var(--text-muted);">Tem um desafio de dados na sua agência ou hotel?<br>Escreva abaixo. Respondo em até 24 horas.</p>
-            </div>
-          </div>
-
-          <form class="w-100" action="https://api.web3forms.com/submit" method="POST" style="max-width: 650px;">
-            
-            <input type="hidden" name="access_key" value="SUA_CHAVE_AQUI">
-            
-            <input type="checkbox" name="botcheck" class="d-none">
-
-            <div class="row g-3">
-              <div class="col-12 col-md-6">
-                <input type="text" name="Nome do Lead" class="form-control custom-input" placeholder="Seu Nome" required>
-              </div>
-              <div class="col-12 col-md-6">
-                <input type="email" name="E-mail de Contato" class="form-control custom-input" placeholder="Seu E-mail Corporativo" required>
-              </div>
-              <div class="col-12 col-md-7">
-                <textarea name="Desafio de Turismo/Mensagem" class="form-control custom-input" rows="2" placeholder="Descreva seu desafio de dados (ex: monitorar hotéis, coletar voos...)" required style="resize: none;"></textarea>
-              </div>
-              <div class="col-12 col-md-5 d-flex align-items-end">
-                <button type="submit" class="btn w-100 fw-semibold d-flex align-items-center justify-content-center gap-2 py-2 btn-custom-primary">
-                  <i class="bi bi-send-fill"></i>
-                  Enviar Mensagem
-                </button>
-              </div>
-            </div>
-          </form>
-
-        </div>
-
-      </div>
-    </section>
-
-    <footer class="text-center py-4 border-top small" style="border-color: var(--border-color) !important; color: var(--text-muted);">
-        <p class="m-0">&copy; 2026 iMGUSTAVO. Todos os direitos reservados.</p>
+    <!-- RODAPÉ -->
+    <footer>
+        © <span id="year"></span> · Estratégia de Vendas
     </footer>
 
+    <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  </body>
+
+</body>
+
 </html>
