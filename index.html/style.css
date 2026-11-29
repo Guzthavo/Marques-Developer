@@ -1,85 +1,743 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+css
+/* =====================================================
+   1. DESIGN SYSTEM
+===================================================== */
 
-/* ==========================================================================
-   PALETA ULTRA-CLEAN (Design System)
-   ========================================================================== */
 :root {
-    --bg-main: #ffffff;           /* Branco Absoluto */
-    --bg-card: #f8fafc;           /* Cinza Claro Soft (Slate-50) */
-    --border-color: #0568e9;      /* Cinza de Linha Discreto (Slate-200) */
-    --text-main: #0f172a;         /* Azul Escuro Quase Preto (Slate-900) */
-    --text-muted: #030303;        /* Cinza Neutro para subtítulos */
-    --accent-blue: #1d4ed8;       /* Azul Escuro Royal (Foco e Botões) */
-    --glow: 0 0 0 4px rgba(29, 78, 216, 0.12);
-    --transition: all 0.15s ease-in-out;
+    --color-primary: #2457a6;
+    --color-primary-hover: #194582;
+
+    --color-dark: #172b4d;
+    --color-heading: #1e293b;
+    --color-text: #526176;
+    --color-muted: #8491a3;
+
+    --color-background: #f7f9fc;
+    --color-surface: #ffffff;
+    --color-border: #e7ecf2;
+
+    --color-success: #16845b;
+
+    --font-main: "Inter", Arial, sans-serif;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+
+    --shadow-card: 0 8px 30px rgba(23, 43, 77, 0.05);
+    --shadow-hover: 0 14px 35px rgba(23, 43, 77, 0.09);
+
+    --container-width: 1140px;
+
+    --transition: 0.25s ease;
+}
+
+
+/* =====================================================
+   2. RESET E CONFIGURAÇÕES GERAIS
+===================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 30px;
 }
 
 body {
-    font-family: 'Inter', sans-serif;
-    background-color: var(--bg-main);
-    color: var(--text-main);
+    margin: 0;
+    font-family: var(--font-main);
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--color-text);
+    background: var(--color-background);
     -webkit-font-smoothing: antialiased;
 }
 
-/* ==========================================================================
-   REUSO SÊNIOR: INPUTS E CARDS COM O MESMO DNA MÍNIMO
-   ========================================================================== */
-.custom-input, .card-custom-style {
-    background-color: var(--bg-card) !important;
-    border: 1px solid var(--border-color) !important;
-    color: var(--text-main) !important;
-    transition: var(--transition);
-    outline: none;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--color-heading);
+    font-weight: 700;
+    line-height: 1.25;
 }
 
-.card-custom-style { width: 18rem; border-radius: 6px; border-color: transparent !important; }
-.custom-input::placeholder { color: var(--text-muted) !important; }
-
-/* O Efeito de Foco "Clean": Apenas troca a borda e joga o brilho sutil */
-.custom-input:focus, .card-custom-style:focus, .card-custom-style:hover {
-    background-color: var(--bg-main) !important;
-    border-color: var(--accent-blue) !important;
-    box-shadow: var(--glow) !important;
+p {
+    margin-bottom: 0;
 }
 
-/* ==========================================================================
-   COMPONENTES SIMPLIFICADOS (Menos é Mais)
-   ========================================================================== */
-header {
-    background-color: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border-color);
+a {
+    text-decoration: none;
 }
 
-/* Utilitários Gerais Substituindo Seções Pesadas */
-.text-white, .text-success, .text-secondary { color: var(--text-main) !important; }
-.text-muted, .text-white-50 { color: var(--text-muted) !important; }
-.hero { background: none; }
-.hero-tagline { color: var(--accent-blue) !important; }
+button,
+input {
+    font: inherit;
+}
 
-/* Botões Sólidos e Limpos */
-.btn-submit-custom, .btn-success, .btn-success-gradient, .highlight-box {
-    background: var(--text-main) !important; /* Botão Primário usa o Azul Escuro da marca */
-    color: #ffffff !important;
-    border: none !important;
+
+/* =====================================================
+   3. HERO
+===================================================== */
+
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 490px;
+    padding: 100px 0;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(115deg,
+            #142b4c 0%,
+            #1c3d69 65%,
+            #2457a6 100%);
+}
+
+.hero .container {
+    position: relative;
+    z-index: 1;
+}
+
+.hero .badge {
+    padding: 8px 13px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
     border-radius: 6px;
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+}
+
+.hero h1 {
+    max-width: 760px;
+    margin-top: 20px;
+
+    color: #ffffff;
+
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 750;
+    letter-spacing: -1.8px;
+    line-height: 1.12;
+}
+
+.hero p {
+    max-width: 650px;
+    margin-top: 22px;
+
+    color: #d7e1ef;
+
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.hero .btn {
+    margin-top: 30px !important;
+    padding: 13px 24px;
+
+    color: #ffffff;
+    background: var(--color-primary);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-sm);
+
+    font-weight: 600;
+
     transition: var(--transition);
 }
 
-.btn-light, .btn-outline-light {
-    background: var(--bg-main) !important;
-    color: var(--text-main) !important;
-    border: 1px solid var(--border-color) !important;
+.hero .btn:hover {
+    background: #ffffff;
+    color: var(--color-dark);
 }
 
-.btn-submit-custom:hover, .btn-success:hover, .btn-success-gradient:hover, .btn-light:hover {
-    opacity: 0.9;
-    transform: translateY(-1px);
+
+/* =====================================================
+   4. TÍTULOS E SEÇÕES
+===================================================== */
+
+.section-title {
+    margin-bottom: 12px;
+
+    color: var(--color-dark);
+
+    font-size: clamp(1.8rem, 3vw, 2.3rem);
+    font-weight: 750;
+    letter-spacing: -0.8px;
 }
 
-/* Badges e Ajustes de Grid */
-.badge-tag, .bg-secondary-dark, .hero-highlights .highlight-item div {
-    background-color: var(--bg-card) !important;
-    color: var(--accent-blue) !important;
-    border: 1px solid var(--border-color) !important;
+.section-description {
+    max-width: 650px;
+    margin: 0 auto;
+
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   5. ESCADA DE VALOR
+===================================================== */
+
+#escada {
+    padding-top: 90px !important;
+    padding-bottom: 100px !important;
+}
+
+.funnel-card {
+    position: relative;
+    height: 100%;
+    padding: 30px 25px;
+
+    background: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-card);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+}
+
+.funnel-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.funnel-card h3 {
+    margin: 20px 0 12px;
+
+    color: var(--color-dark);
+
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.funnel-card p {
+    min-height: 100px;
+
+    color: var(--color-muted);
+
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.step-label {
+    color: var(--color-muted);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.icon-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 54px;
+    height: 54px;
+
+    margin-top: 22px;
+
+    border-radius: var(--radius-md);
+
+    font-size: 23px;
+}
+
+.icon-box.free {
+    color: #16845b;
+    background: #eaf6f0;
+}
+
+.icon-box.entry {
+    color: #2457a6;
+    background: #edf3fc;
+}
+
+.icon-box.core {
+    color: #6953a6;
+    background: #f1eef9;
+}
+
+.icon-box.premium {
+    color: #a66b20;
+    background: #faf2e6;
+}
+
+.price {
+    margin: 22px 0;
+
+    color: var(--color-dark);
+
+    font-size: 23px;
+    font-weight: 750;
+}
+
+.feature-list {
+    padding: 0;
+    margin: 20px 0 28px;
+
+    list-style: none;
+}
+
+.feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-bottom: 12px;
+
+    color: var(--color-text);
+    font-size: 13px;
+}
+
+.feature-list i {
+    margin-top: 3px;
+
+    color: var(--color-success);
+    font-size: 14px;
+}
+
+.funnel-card .btn {
+    padding: 11px 14px;
+
+    border-radius: var(--radius-sm);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.funnel-card.highlight {
+    border: 1px solid var(--color-primary);
+}
+
+.badge-popular {
+    position: absolute;
+    top: -12px;
+    right: 18px;
+
+    padding: 5px 12px;
+
+    color: #ffffff;
+    background: var(--color-primary);
+
+    border-radius: 5px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+
+/* =====================================================
+   6. SEÇÃO DE ESTRATÉGIA
+===================================================== */
+
+.strategy-section {
+    padding: 90px 0;
+
+    background: #172b4d;
+}
+
+.strategy-section .section-title {
+    color: #ffffff;
+}
+
+.strategy-section .section-description {
+    color: #c4d0df;
+}
+
+.strategy-box {
+    height: 100%;
+    padding: 32px 27px;
+
+    background: rgba(255, 255, 255, 0.045);
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: var(--radius-md);
+
+    transition: var(--transition);
+}
+
+.strategy-box:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-4px);
+}
+
+.strategy-box>i {
+    color: #8eb5ed;
+    font-size: 27px;
+}
+
+.strategy-box h4 {
+    margin-top: 18px !important;
+
+    color: #ffffff;
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.strategy-box p {
+    margin-top: 10px;
+
+    color: #c4d0df;
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   7. FORMULÁRIO
+===================================================== */
+
+#aplicacao {
+    padding-top: 90px !important;
+    padding-bottom: 90px !important;
+}
+
+.application {
+    overflow: hidden;
+
+    background: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-card);
+}
+
+.application-header {
+    padding: 30px 35px;
+
+    background: #172b4d;
+}
+
+.application-header h3 {
+    color: #ffffff;
+    font-size: 21px;
+}
+
+.application-header p {
+    margin-top: 8px;
+
+    color: #c4d0df;
+
+    font-size: 13px;
+}
+
+#form-content {
+    padding: 35px !important;
+}
+
+.application .step-label {
+    font-size: 11px;
+}
+
+.progress {
+    height: 7px;
+
+    background: #edf1f6;
+
+    border-radius: 20px;
+}
+
+.progress-bar {
+    background: var(--color-primary);
+    border-radius: 20px;
+
+    transition: width 0.35s ease;
+}
+
+.question {
+    margin-bottom: 22px !important;
+
+    color: var(--color-dark);
+
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.form-label {
+    margin-bottom: 8px;
+
+    color: var(--color-heading);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-control {
+    min-height: 48px;
+
+    color: var(--color-heading);
+
+    background: #ffffff;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    font-size: 14px;
+
+    transition: var(--transition);
+}
+
+.form-control:focus {
+    border-color: var(--color-primary);
+
+    box-shadow: 0 0 0 3px rgba(36, 87, 166, 0.10);
+}
+
+.form-control::placeholder {
+    color: #a3adba;
+}
+
+.option-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 16px;
+    margin-bottom: 11px;
+
+    color: var(--color-text);
+
+    background: #ffffff;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.option-card:hover {
+    background: #f6f9fe;
+    border-color: #b7cbea;
+}
+
+.option-card:has(input:checked) {
+    background: #f1f6fd;
+    border-color: var(--color-primary);
+}
+
+.option-card input {
+    margin-top: 5px;
+    accent-color: var(--color-primary);
+}
+
+.form-text {
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+#next-button,
+#back-button {
+    min-height: 44px;
+    padding: 10px 20px;
+
+    border-radius: var(--radius-sm);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#next-button {
+    min-width: 155px;
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+#next-button:hover {
+    background: var(--color-primary-hover);
+}
+
+#back-button {
+    border-color: var(--color-border);
+}
+
+#success-message {
+    padding: 45px 30px !important;
+    background: #ffffff;
+}
+
+#success-message h3 {
+    color: var(--color-dark);
+}
+
+#success-message p {
+    margin: 12px 0 22px;
+}
+
+#success-message .btn {
+    padding: 12px 22px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   8. RODAPÉ
+===================================================== */
+
+footer {
+    padding: 27px 15px;
+
+    color: #aebbd0;
+    background: #10213b;
+
+    text-align: center;
+
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   9. ANIMAÇÕES
+===================================================== */
+
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+
+    transition:
+        opacity 0.6s ease,
+        transform 0.6s ease;
+}
+
+[data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =====================================================
+   10. ACESSIBILIDADE
+===================================================== */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(36, 87, 166, 0.35);
+    outline-offset: 3px;
+}
+
+
+/* =====================================================
+   11. RESPONSIVIDADE
+===================================================== */
+
+@media (max-width: 991px) {
+
+    .hero {
+        min-height: 430px;
+    }
+
+    .funnel-card p {
+        min-height: auto;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 75px 0;
+    }
+
+    .hero h1 {
+        font-size: 2.4rem;
+        letter-spacing: -1px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    #escada {
+        padding-top: 65px !important;
+        padding-bottom: 70px !important;
+    }
+
+    .strategy-section {
+        padding: 65px 0;
+    }
+
+    #aplicacao {
+        padding-top: 65px !important;
+        padding-bottom: 65px !important;
+    }
+
+    .application-header {
+        padding: 25px;
+    }
+
+    #form-content {
+        padding: 25px !important;
+    }
+
+    .question {
+        font-size: 18px;
+    }
+
+    #next-button {
+        min-width: 140px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    #next-button,
+    #back-button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+}
+
+
+/* =====================================================
+   12. MOVIMENTO REDUZIDO
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    [data-reveal] {
+        opacity: 1;
+        transform: none;
+    }
+
 }
