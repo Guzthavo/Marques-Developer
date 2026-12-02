@@ -4,25 +4,479 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <meta name="description"
         content="Conheça nossa escada de valor e solicite uma sessão estratégica para melhorar sua captação e conversão de leads.">
-
     <meta name="theme-color" content="#0f172a">
-
     <title>Estratégia de Vendas | Escada de Valor</title>
 
-    <!-- Bootstrap -->
+    <!-- Bootstrap e Ícones -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
-    <!-- CSS personalizado -->
-    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* =====================================================
+           1. DESIGN SYSTEM & RESET
+        ===================================================== */
+        :root {
+            --color-primary: #2457a6;
+            --color-primary-hover: #194582;
+            --color-dark: #172b4d;
+            --color-heading: #1e293b;
+            --color-text: #526176;
+            --color-muted: #8491a3;
+            --color-background: #f7f9fc;
+            --color-surface: #ffffff;
+            --color-border: #e7ecf2;
+            --color-success: #16845b;
+            --font-main: "Inter", Arial, sans-serif;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --shadow-card: 0 8px 30px rgba(23, 43, 77, 0.05);
+            --shadow-hover: 0 14px 35px rgba(23, 43, 77, 0.09);
+            --transition: 0.25s ease;
+        }
 
-    <!-- JavaScript personalizado -->
-    <script src="js/main.js" defer></script>
+        [hidden] {
+            display: none !important;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 30px;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-main);
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--color-text);
+            background: var(--color-background);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            color: var(--color-heading);
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        p {
+            margin-bottom: 0;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        /* =====================================================
+           2. HERO
+        ===================================================== */
+        .hero {
+            position: relative;
+            display: flex;
+            align-items: center;
+            min-height: 490px;
+            padding: 100px 0;
+            color: #ffffff;
+            background: linear-gradient(115deg, #142b4c 0%, #1c3d69 65%, #2457a6 100%);
+        }
+
+        .hero .badge {
+            padding: 8px 13px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.12) !important;
+            color: #ffffff !important;
+        }
+
+        .hero h1 {
+            max-width: 760px;
+            margin-top: 20px;
+            color: #ffffff;
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            font-weight: 750;
+            letter-spacing: -1.8px;
+            line-height: 1.12;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin-top: 22px;
+            color: #d7e1ef;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .hero .btn {
+            margin-top: 30px !important;
+            padding: 13px 24px;
+            color: #ffffff;
+            background: var(--color-primary);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .hero .btn:hover {
+            background: #ffffff;
+            color: var(--color-dark);
+        }
+
+        /* =====================================================
+           3. SEÇÕES & ESCADA DE VALOR
+        ===================================================== */
+        .section-title {
+            margin-bottom: 12px;
+            color: var(--color-dark);
+            font-size: clamp(1.8rem, 3vw, 2.3rem);
+            font-weight: 750;
+            letter-spacing: -0.8px;
+        }
+
+        .section-description {
+            max-width: 650px;
+            margin: 0 auto;
+            color: var(--color-muted);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        #escada {
+            padding-top: 90px !important;
+            padding-bottom: 100px !important;
+        }
+
+        .funnel-card {
+            position: relative;
+            height: 100%;
+            padding: 30px 25px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-card);
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .funnel-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .funnel-card h3 {
+            margin: 20px 0 12px;
+            color: var(--color-dark);
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .funnel-card p {
+            min-height: 100px;
+            color: var(--color-muted);
+            font-size: 14px;
+            line-height: 1.75;
+        }
+
+        .step-label {
+            color: var(--color-muted);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+        }
+
+        .icon-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 54px;
+            height: 54px;
+            margin-top: 22px;
+            border-radius: var(--radius-md);
+            font-size: 23px;
+        }
+
+        .icon-box.free {
+            color: #16845b;
+            background: #eaf6f0;
+        }
+
+        .icon-box.entry {
+            color: #2457a6;
+            background: #edf3fc;
+        }
+
+        .icon-box.core {
+            color: #6953a6;
+            background: #f1eef9;
+        }
+
+        .icon-box.premium {
+            color: #a66b20;
+            background: #faf2e6;
+        }
+
+        .price {
+            margin: 22px 0;
+            color: var(--color-dark);
+            font-size: 23px;
+            font-weight: 750;
+        }
+
+        .feature-list {
+            padding: 0;
+            margin: 20px 0 28px;
+            list-style: none;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: var(--color-text);
+            font-size: 13px;
+        }
+
+        .feature-list i {
+            margin-top: 3px;
+            color: var(--color-success);
+            font-size: 14px;
+        }
+
+        .funnel-card .btn {
+            padding: 11px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .funnel-card.highlight {
+            border: 1px solid var(--color-primary);
+        }
+
+        .badge-popular {
+            position: absolute;
+            top: -12px;
+            right: 18px;
+            padding: 5px 12px;
+            color: #ffffff;
+            background: var(--color-primary);
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+
+        /* =====================================================
+           4. SEÇÃO DE ESTRATÉGIA
+        ===================================================== */
+        .strategy-section {
+            padding: 90px 0;
+            background: #172b4d;
+        }
+
+        .strategy-box {
+            height: 100%;
+            padding: 32px 27px;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+
+        .strategy-box:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-4px);
+        }
+
+        .strategy-box>i {
+            color: #8eb5ed;
+            font-size: 27px;
+        }
+
+        .strategy-box h4 {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .strategy-box p {
+            margin-top: 10px;
+            color: #c4d0df;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* =====================================================
+           5. FORMULÁRIO
+        ===================================================== */
+        #aplicacao {
+            padding-top: 90px !important;
+            padding-bottom: 90px !important;
+        }
+
+        .application {
+            overflow: hidden;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+        }
+
+        .application-header {
+            padding: 30px 35px;
+            background: #172b4d;
+        }
+
+        .application-header h3 {
+            color: #ffffff;
+            font-size: 21px;
+        }
+
+        .application-header p {
+            margin-top: 8px;
+            color: #c4d0df;
+            font-size: 13px;
+        }
+
+        #form-content {
+            padding: 35px !important;
+        }
+
+        .progress {
+            height: 7px;
+            background: #edf1f6;
+            border-radius: 20px;
+        }
+
+        .progress-bar {
+            background: var(--color-primary);
+            border-radius: 20px;
+            transition: width 0.35s ease;
+        }
+
+        .question {
+            margin-bottom: 22px !important;
+            color: var(--color-dark);
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .form-label {
+            margin-bottom: 8px;
+            color: var(--color-heading);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            min-height: 48px;
+            color: var(--color-heading);
+            background: #ffffff;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(36, 87, 166, 0.10);
+        }
+
+        .option-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            margin-bottom: 11px;
+            color: var(--color-text);
+            background: #ffffff;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            line-height: 1.6;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .option-card:hover {
+            background: #f6f9fe;
+            border-color: #b7cbea;
+        }
+
+        .option-card:has(input:checked) {
+            background: #f1f6fd;
+            border-color: var(--color-primary);
+        }
+
+        .option-card input {
+            margin-top: 5px;
+            accent-color: var(--color-primary);
+        }
+
+        #next-button,
+        #back-button {
+            min-height: 44px;
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        #next-button {
+            min-width: 155px;
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        #next-button:hover {
+            background: var(--color-primary-hover);
+        }
+
+        footer {
+            padding: 27px 15px;
+            color: #aebbd0;
+            background: #10213b;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media (max-width: 767px) {
+            .hero {
+                min-height: auto;
+                padding: 75px 0;
+            }
+
+            .funnel-card p {
+                min-height: auto;
+            }
+
+            #form-content {
+                padding: 25px !important;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -31,15 +485,12 @@
     <header class="hero">
         <div class="container">
             <span class="badge text-bg-primary mb-3">Estratégia comercial</span>
-
             <h1>Transforme oportunidades em clientes</h1>
-
             <p>
                 Uma jornada estruturada para atrair potenciais clientes,
                 entender suas necessidades e construir um processo comercial
                 mais eficiente.
             </p>
-
             <a class="btn btn-primary btn-lg mt-4 px-4" href="#escada">
                 Conheça a estratégia
                 <i class="bi bi-arrow-down ms-1"></i>
@@ -48,13 +499,10 @@
     </header>
 
     <main>
-
         <!-- ESCADA DE VALOR -->
         <section id="escada" class="container py-5">
-
             <div class="text-center mb-5">
                 <h2 class="section-title">Nossa escada de valor</h2>
-
                 <p class="section-description">
                     Quatro etapas para levar o potencial cliente do primeiro
                     contato à solução completa.
@@ -62,224 +510,131 @@
             </div>
 
             <div class="row g-4">
-
                 <!-- ETAPA 1 -->
                 <div class="col-md-6 col-xl-3">
                     <article class="funnel-card">
-
                         <span class="step-label">ETAPA 01 · ATRAÇÃO</span>
-
-                        <div class="icon-box free">
-                            <i class="bi bi-gift"></i>
-                        </div>
-
+                        <div class="icon-box free"><i class="bi bi-gift"></i></div>
                         <h3>Isca gratuita</h3>
-
-                        <p>
-                            Um material prático para ajudar você a identificar
-                            oportunidades de melhoria no processo comercial.
-                        </p>
-
+                        <p>Um material prático para ajudar você a identificar oportunidades de melhoria no processo
+                            comercial.</p>
                         <div class="price">Gratuito</div>
-
                         <ul class="feature-list">
                             <li><i class="bi bi-check-circle-fill"></i> Checklist inicial</li>
                             <li><i class="bi bi-check-circle-fill"></i> Mapa de automação</li>
                             <li><i class="bi bi-check-circle-fill"></i> Primeiro contato</li>
                         </ul>
-
-                        <a class="btn btn-outline-success w-100" href="#aplicacao">
-                            Quero começar
-                        </a>
-
+                        <a class="btn btn-outline-success w-100" href="#aplicacao">Quero começar</a>
                     </article>
                 </div>
 
                 <!-- ETAPA 2 -->
                 <div class="col-md-6 col-xl-3">
                     <article class="funnel-card">
-
                         <span class="step-label">ETAPA 02 · CONSIDERAÇÃO</span>
-
-                        <div class="icon-box entry">
-                            <i class="bi bi-clipboard-data"></i>
-                        </div>
-
+                        <div class="icon-box entry"><i class="bi bi-clipboard-data"></i></div>
                         <h3>Oferta de entrada</h3>
-
-                        <p>
-                            Uma análise objetiva para entender o cenário atual
-                            e priorizar as próximas ações.
-                        </p>
-
+                        <p>Uma análise objetiva para entender o cenário atual e priorizar as próximas ações.</p>
                         <div class="price">R$ 47–197</div>
-
                         <ul class="feature-list">
                             <li><i class="bi bi-check-circle-fill"></i> Auditoria em vídeo</li>
                             <li><i class="bi bi-check-circle-fill"></i> Diagnóstico inicial</li>
                             <li><i class="bi bi-check-circle-fill"></i> Plano de ação</li>
                         </ul>
-
-                        <a class="btn btn-outline-primary w-100" href="#aplicacao">
-                            Solicitar análise
-                        </a>
-
+                        <a class="btn btn-outline-primary w-100" href="#aplicacao">Solicitar análise</a>
                     </article>
                 </div>
 
                 <!-- ETAPA 3 -->
                 <div class="col-md-6 col-xl-3">
                     <article class="funnel-card highlight">
-
                         <span class="badge-popular">SERVIÇO PRINCIPAL</span>
-
-                        <div class="icon-box core">
-                            <i class="bi bi-window"></i>
-                        </div>
-
+                        <div class="icon-box core"><i class="bi bi-window"></i></div>
                         <h3>Landing page</h3>
-
-                        <p>
-                            Uma página estratégica para apresentar sua oferta
-                            e transformar visitantes em oportunidades comerciais.
-                        </p>
-
+                        <p>Uma página estratégica para apresentar sua oferta e transformar visitantes em oportunidades
+                            comerciais.</p>
                         <div class="price">Sob consulta</div>
-
                         <ul class="feature-list">
                             <li><i class="bi bi-check-circle-fill"></i> Página responsiva</li>
                             <li><i class="bi bi-check-circle-fill"></i> Integração com CRM</li>
                             <li><i class="bi bi-check-circle-fill"></i> WhatsApp e e-mail</li>
                         </ul>
-
-                        <a class="btn btn-primary w-100" href="#aplicacao">
-                            Quero uma landing page
-                        </a>
-
+                        <a class="btn btn-primary w-100" href="#aplicacao">Quero uma landing page</a>
                     </article>
                 </div>
 
                 <!-- ETAPA 4 -->
                 <div class="col-md-6 col-xl-3">
                     <article class="funnel-card">
-
                         <span class="step-label">ETAPA 04 · RECORRÊNCIA</span>
-
-                        <div class="icon-box premium">
-                            <i class="bi bi-robot"></i>
-                        </div>
-
+                        <div class="icon-box premium"><i class="bi bi-robot"></i></div>
                         <h3>Automação premium</h3>
-
-                        <p>
-                            Estrutura contínua para organizar contatos,
-                            automatizar tarefas e acompanhar oportunidades.
+                        <p>Estrutura contínua para organizar contatos, automatizar tarefas e acompanhar oportunidades.
                         </p>
-
                         <div class="price">Mensal</div>
-
                         <ul class="feature-list">
                             <li><i class="bi bi-check-circle-fill"></i> Chatbot com IA</li>
                             <li><i class="bi bi-check-circle-fill"></i> Recuperação de oportunidades</li>
                             <li><i class="bi bi-check-circle-fill"></i> Nutrição e manutenção</li>
                         </ul>
-
-                        <a class="btn btn-outline-dark w-100" href="#aplicacao">
-                            Conversar sobre automação
-                        </a>
-
+                        <a class="btn btn-outline-dark w-100" href="#aplicacao">Conversar sobre automação</a>
                     </article>
                 </div>
-
             </div>
         </section>
 
         <!-- ESTRATÉGIA -->
         <section class="strategy-section">
-
             <div class="container">
-
                 <div class="text-center mb-5">
-                    <h2 class="section-title text-white">
-                        Como a estratégia funciona
-                    </h2>
-
-                    <p class="text-white-50 mb-0">
-                        Uma jornada simples, com cada etapa cumprindo um papel.
-                    </p>
+                    <h2 class="section-title text-white">Como a estratégia funciona</h2>
+                    <p class="text-white-50 mb-0">Uma jornada simples, com cada etapa cumprindo um papel.</p>
                 </div>
 
                 <div class="row g-4">
-
                     <div class="col-md-4">
                         <div class="strategy-box">
                             <i class="bi bi-megaphone"></i>
                             <h4 class="mt-3">Atrair</h4>
-                            <p>
-                                Oferecer conteúdo útil para despertar o interesse
-                                e iniciar um relacionamento.
-                            </p>
+                            <p>Oferecer conteúdo útil para despertar o interesse e iniciar um relacionamento.</p>
                         </div>
                     </div>
-
                     <div class="col-md-4">
                         <div class="strategy-box">
                             <i class="bi bi-funnel"></i>
                             <h4 class="mt-3">Converter</h4>
-                            <p>
-                                Entender o contexto do potencial cliente
-                                e apresentar a solução adequada.
-                            </p>
+                            <p>Entender o contexto do potencial cliente e apresentar a solução adequada.</p>
                         </div>
                     </div>
-
                     <div class="col-md-4">
                         <div class="strategy-box">
                             <i class="bi bi-arrow-repeat"></i>
                             <h4 class="mt-3">Fidelizar</h4>
-                            <p>
-                                Manter o relacionamento com acompanhamento,
-                                melhorias e automações.
-                            </p>
+                            <p>Manter o relacionamento com acompanhamento, melhorias e automações.</p>
                         </div>
                     </div>
-
                 </div>
             </div>
         </section>
 
         <!-- FORMULÁRIO -->
         <section id="aplicacao" class="container py-5">
-
             <div class="row justify-content-center">
-
                 <div class="col-lg-8 col-xl-7">
-
                     <div class="text-center mb-4">
-                        <h2 class="section-title">
-                            Vamos entender seu negócio?
-                        </h2>
-
-                        <p class="section-description">
-                            Responda às etapas abaixo para preparar uma conversa estratégica.
+                        <h2 class="section-title">Vamos entender seu negócio?</h2>
+                        <p class="section-description">Responda às etapas abaixo para preparar uma conversa estratégica.
                         </p>
                     </div>
 
                     <div class="application">
-
                         <div class="application-header">
-                            <h3 class="h4 fw-bold mb-2">
-                                Formulário de aplicação
-                            </h3>
-
-                            <p>
-                                Leva poucos minutos. Suas respostas serão organizadas
-                                em uma mensagem para nosso atendimento.
-                            </p>
+                            <h3 class="h4 fw-bold mb-2">Formulário de aplicação</h3>
+                            <p>Leva poucos minutos. Suas respostas serão organizadas em uma mensagem para nosso
+                                atendimento.</p>
                         </div>
 
                         <div id="form-content" class="p-4 p-md-5">
-
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <span class="step-label" id="step-label">ETAPA 1 DE 7</span>
                                 <span class="step-label" id="step-percent">14%</span>
@@ -290,251 +645,375 @@
                             </div>
 
                             <form id="lead-form" novalidate>
-
                                 <!-- ETAPA 1 -->
                                 <div class="form-step" data-step="1">
-
-                                    <h4 class="question mb-3">
-                                        Como podemos entrar em contato com você?
-                                    </h4>
-
+                                    <h4 class="question mb-3">Como podemos entrar em contato com você?</h4>
                                     <div class="mb-3">
                                         <label class="form-label" for="nome">Seu nome</label>
                                         <input class="form-control" id="nome" name="nome" autocomplete="name" required>
                                     </div>
-
                                     <div>
-                                        <label class="form-label" for="whatsapp">
-                                            WhatsApp com DDD
-                                        </label>
-
+                                        <label class="form-label" for="whatsapp">WhatsApp com DDD</label>
                                         <input class="form-control" id="whatsapp" name="whatsapp" inputmode="tel"
                                             autocomplete="tel" placeholder="(00) 00000-0000" required>
                                     </div>
-
                                 </div>
 
                                 <!-- ETAPA 2 -->
                                 <div class="form-step" data-step="2" hidden>
-
-                                    <h4 class="question mb-3">
-                                        Qual é o nome da sua empresa?
-                                    </h4>
-
+                                    <h4 class="question mb-3">Qual é o nome da sua empresa?</h4>
                                     <div class="mb-3">
-                                        <label class="form-label" for="empresa">
-                                            Nome da empresa
-                                        </label>
-
+                                        <label class="form-label" for="empresa">Nome da empresa</label>
                                         <input class="form-control" id="empresa" name="empresa" required>
                                     </div>
-
                                     <div>
-                                        <label class="form-label" for="presenca">
-                                            Instagram ou site (se tiver)
-                                        </label>
-
+                                        <label class="form-label" for="presenca">Instagram ou site (se tiver)</label>
                                         <input class="form-control" id="presenca" name="presenca"
                                             placeholder="@empresa ou https://...">
                                     </div>
-
                                 </div>
 
                                 <!-- ETAPA 3 -->
                                 <div class="form-step" data-step="3" hidden>
-
-                                    <h4 class="question mb-3">
-                                        Qual situação mais se parece com a realidade da sua empresa?
-                                    </h4>
-
+                                    <h4 class="question mb-3">Qual situação mais se parece com a realidade da sua
+                                        empresa?</h4>
                                     <label class="option-card">
                                         <input type="radio" name="situacao"
                                             value="Recebo leads dos anúncios, mas poucos são qualificados" required>
-                                        Recebo leads dos anúncios, mas poucos são qualificados
+                                        <span>Recebo leads dos anúncios, mas poucos são qualificados</span>
                                     </label>
-
                                     <label class="option-card">
                                         <input type="radio" name="situacao"
                                             value="Dependo principalmente de indicações">
-                                        Dependo principalmente de indicações
+                                        <span>Dependo principalmente de indicações</span>
                                     </label>
-
                                     <label class="option-card">
                                         <input type="radio" name="situacao"
                                             value="Tenho contatos, mas falta automação e acompanhamento">
-                                        Tenho contatos, mas falta automação e acompanhamento
+                                        <span>Tenho contatos, mas falta automação e acompanhamento</span>
                                     </label>
-
                                     <label class="option-card">
                                         <input type="radio" name="situacao" value="Estou começando do zero">
-                                        Estou começando do zero
+                                        <span>Estou começando do zero</span>
                                     </label>
-
                                 </div>
 
                                 <!-- ETAPA 4 -->
                                 <div class="form-step" data-step="4" hidden>
-
-                                    <h4 class="question mb-3">
-                                        Quantos leads ou mensagens sua empresa recebe por semana?
+                                    <h4 class="question mb-3">Quantos leads ou mensagens sua empresa recebe por semana?
                                     </h4>
-
                                     <label class="option-card">
                                         <input type="radio" name="volume" value="Menos de 10 por semana" required>
-                                        Menos de 10 por semana
+                                        <span>Menos de 10 por semana</span>
                                     </label>
-
                                     <label class="option-card">
                                         <input type="radio" name="volume" value="De 10 a 50 por semana">
-                                        De 10 a 50 por semana
+                                        <span>De 10 a 50 por semana</span>
                                     </label>
-
                                     <label class="option-card">
                                         <input type="radio" name="volume" value="Mais de 50 por semana">
-                                        Mais de 50 por semana
+                                        <span>Mais de 50 por semana</span>
                                     </label>
-
                                 </div>
 
                                 <!-- ETAPA 5 -->
                                 <div class="form-step" data-step="5" hidden>
-
-                                    <h4 class="question mb-3">
-                                        Qual é seu papel na empresa?
-                                    </h4>
-
+                                    <h4 class="question mb-3">Qual é seu papel na empresa?</h4>
                                     <label class="option-card">
                                         <input type="radio" name="papel" value="Proprietário(a) ou sócio(a)" required>
-                                        Proprietário(a) ou sócio(a)
+                                        <span>Proprietário(a) ou sócio(a)</span>
                                     </label>
-
                                     <label class="option-card">
                                         <input type="radio" name="papel" value="Gerente ou diretor(a)">
-                                        Gerente ou diretor(a)
+                                        <span>Gerente ou diretor(a)</span>
                                     </label>
-
                                     <label class="option-card">
                                         <input type="radio" name="papel" value="Estou pesquisando para outra pessoa">
-                                        Estou pesquisando para outra pessoa
+                                        <span>Estou pesquisando para outra pessoa</span>
                                     </label>
-
                                 </div>
 
                                 <!-- ETAPA 6 -->
                                 <div class="form-step" data-step="6" hidden>
-
-                                    <h4 class="question mb-3">
-                                        Qual faixa de investimento considera possível neste momento?
-                                    </h4>
-
+                                    <h4 class="question mb-3">Qual faixa de investimento considera possível neste
+                                        momento?</h4>
                                     <label class="option-card">
                                         <input type="radio" name="investimento" value="Até R$ 1.000" required>
-                                        Até R$ 1.000
+                                        <span>Até R$ 1.000</span>
                                     </label>
-
                                     <label class="option-card">
                                         <input type="radio" name="investimento" value="De R$ 1.500 a R$ 3.500">
-                                        De R$ 1.500 a R$ 3.500
+                                        <span>De R$ 1.500 a R$ 3.500</span>
                                     </label>
-
                                     <label class="option-card">
                                         <input type="radio" name="investimento" value="Acima de R$ 3.500">
-                                        Acima de R$ 3.500
+                                        <span>Acima de R$ 3.500</span>
                                     </label>
-
                                     <label class="option-card">
                                         <input type="radio" name="investimento" value="Ainda não sei">
-                                        Ainda não sei
+                                        <span>Ainda não sei</span>
                                     </label>
-
                                 </div>
 
                                 <!-- ETAPA 7 -->
                                 <div class="form-step" data-step="7" hidden>
-
-                                    <h4 class="question mb-3">
-                                        Você tem disponibilidade para participar de uma sessão estratégica agendada?
-                                    </h4>
-
+                                    <h4 class="question mb-3">Você tem disponibilidade para participar de uma sessão
+                                        estratégica agendada?</h4>
                                     <label class="option-card">
                                         <input type="radio" name="compromisso" value="Sim, tenho disponibilidade"
                                             required>
-                                        Sim, tenho disponibilidade
+                                        <span>Sim, tenho disponibilidade</span>
                                     </label>
-
                                     <label class="option-card">
                                         <input type="radio" name="compromisso"
                                             value="Não tenho disponibilidade neste momento">
-                                        Não tenho disponibilidade neste momento
+                                        <span>Não tenho disponibilidade neste momento</span>
                                     </label>
-
                                     <div class="form-text mt-3">
-                                        Ao enviar, você concorda em compartilhar essas
-                                        informações para que possamos retornar sobre sua solicitação.
+                                        Ao enviar, você concorda em compartilhar essas informações para que possamos
+                                        retornar sobre sua solicitação.
                                     </div>
-
                                 </div>
 
                                 <div id="form-error" class="alert alert-danger mt-3" role="alert" hidden></div>
 
                                 <div class="d-flex justify-content-between gap-3 mt-4">
-
                                     <button type="button" id="back-button" class="btn btn-outline-secondary px-4"
                                         disabled>
                                         <i class="bi bi-arrow-left"></i> Voltar
                                     </button>
-
                                     <button type="button" id="next-button" class="btn btn-primary px-4">
-                                        Próxima etapa
-                                        <i class="bi bi-arrow-right"></i>
+                                        Próxima etapa <i class="bi bi-arrow-right"></i>
                                     </button>
-
                                 </div>
-
                             </form>
                         </div>
 
                         <!-- SUCESSO -->
                         <div id="success-message" class="p-5 text-center" hidden>
-
                             <i class="bi bi-check-circle-fill text-success display-3"></i>
-
-                            <h3 class="fw-bold mt-3">
-                                Solicitação preparada!
-                            </h3>
-
-                            <p class="text-secondary">
-                                Clique abaixo para enviar suas respostas pelo WhatsApp.
-                            </p>
-
-                            <a id="whatsapp-link" class="btn btn-success" href="#" target="_blank" rel="noopener">
-                                <i class="bi bi-whatsapp me-2"></i>
-                                Abrir WhatsApp
+                            <h3 class="fw-bold mt-3">Solicitação preparada!</h3>
+                            <p class="text-secondary">Clique abaixo para enviar suas respostas pelo WhatsApp.</p>
+                            <a id="whatsapp-link" class="btn btn-success mt-3 px-4 py-2 fw-semibold" href="#"
+                                target="_blank" rel="noopener">
+                                <i class="bi bi-whatsapp me-2"></i> Abrir WhatsApp
                             </a>
-
                         </div>
-
                     </div>
 
                     <p class="small text-secondary text-center mt-3">
                         As respostas não são armazenadas neste arquivo.
                         O envio é feito por meio do WhatsApp configurado pelo responsável pelo site.
                     </p>
-
                 </div>
             </div>
         </section>
-
     </main>
 
-    <!-- RODAPÉ -->
     <footer>
         © <span id="year"></span> · Estratégia de Vendas
     </footer>
 
-    <!-- Bootstrap JavaScript -->
+    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+    <!-- Lógica do Formulário Embutida -->
+    <script>
+        'use strict';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const CONFIG = {
+                // Substitua pelo número real com DDI + DDD + Número (ex: 5511999999999)
+                whatsappDestino: '55 61999823376'
+            };
+
+            const form = document.querySelector('#lead-form');
+            if (!form) return;
+
+            const steps = [...form.querySelectorAll('.form-step')];
+            const totalSteps = steps.length;
+            const nextButton = document.querySelector('#next-button');
+            const backButton = document.querySelector('#back-button');
+            const stepLabel = document.querySelector('#step-label');
+            const stepPercent = document.querySelector('#step-percent');
+            const progressBar = document.querySelector('#progress-bar');
+            const formError = document.querySelector('#form-error');
+            const formContent = document.querySelector('#form-content');
+            const successMessage = document.querySelector('#success-message');
+            const whatsappLink = document.querySelector('#whatsapp-link');
+
+            let currentStep = 1;
+
+            function showStep(step) {
+                currentStep = step;
+
+                steps.forEach(element => {
+                    element.hidden = Number(element.dataset.step) !== currentStep;
+                });
+
+                const percentage = Math.round((currentStep / totalSteps) * 100);
+                if (stepLabel) stepLabel.textContent = `ETAPA ${currentStep} DE ${totalSteps}`;
+                if (stepPercent) stepPercent.textContent = `${percentage}%`;
+                if (progressBar) progressBar.style.width = `${percentage}%`;
+
+                if (backButton) backButton.disabled = currentStep === 1;
+
+                if (nextButton) {
+                    nextButton.innerHTML = currentStep === totalSteps
+                        ? 'Finalizar <i class="bi bi-check-lg"></i>'
+                        : 'Próxima etapa <i class="bi bi-arrow-right"></i>';
+                }
+
+                hideError();
+
+                if (currentStep > 1) {
+                    const activeStep = steps.find(el => Number(el.dataset.step) === currentStep);
+                    const firstInput = activeStep?.querySelector('input:not([type="radio"])');
+                    if (firstInput) firstInput.focus();
+                }
+            }
+
+            function showError(message) {
+                if (formError) {
+                    formError.textContent = message;
+                    formError.hidden = false;
+                }
+            }
+
+            function hideError() {
+                if (formError) {
+                    formError.textContent = '';
+                    formError.hidden = true;
+                }
+            }
+
+            form.addEventListener('input', () => {
+                if (formError && !formError.hidden) hideError();
+            });
+
+            function validateStep() {
+                const activeStep = steps.find(el => Number(el.dataset.step) === currentStep);
+                if (!activeStep) return false;
+
+                const requiredInputs = activeStep.querySelectorAll('[required]');
+
+                for (const input of requiredInputs) {
+                    if (input.type === 'radio') {
+                        const radioGroup = activeStep.querySelectorAll(`input[name="${input.name}"]`);
+                        const checked = [...radioGroup].some(radio => radio.checked);
+                        if (!checked) {
+                            showError('Selecione uma das opções para continuar.');
+                            return false;
+                        }
+                        continue;
+                    }
+
+                    if (!input.value.trim()) {
+                        showError('Preencha todos os campos obrigatórios.');
+                        input.focus();
+                        return false;
+                    }
+                }
+
+                const whatsappInput = activeStep.querySelector('#whatsapp');
+                if (whatsappInput) {
+                    const digits = whatsappInput.value.replace(/\D/g, '');
+                    if (digits.length < 10 || digits.length > 11) {
+                        showError('Informe um WhatsApp válido com DDD.');
+                        whatsappInput.focus();
+                        return false;
+                    }
+                }
+
+                hideError();
+                return true;
+            }
+
+            function handleNext() {
+                if (!validateStep()) return;
+                if (currentStep < totalSteps) {
+                    showStep(currentStep + 1);
+                } else {
+                    finishForm();
+                }
+            }
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                handleNext();
+            });
+
+            if (nextButton) nextButton.addEventListener('click', handleNext);
+
+            if (backButton) {
+                backButton.addEventListener('click', () => {
+                    if (currentStep > 1) showStep(currentStep - 1);
+                });
+            }
+
+            function finishForm() {
+                const formData = new FormData(form);
+                const destination = CONFIG.whatsappDestino.replace(/\D/g, '');
+
+                if (!/^\d{12,13}$/.test(destination)) {
+                    showError('O número de WhatsApp de destino não está configurado corretamente.');
+                    return;
+                }
+
+                const message = `
+Olá! Gostaria de solicitar uma sessão estratégica.
+
+*DADOS DO CONTATO*
+Nome: ${formData.get('nome') || ''}
+WhatsApp: ${formData.get('whatsapp') || ''}
+
+*DADOS DA EMPRESA*
+Empresa: ${formData.get('empresa') || ''}
+Instagram/Site: ${formData.get('presenca') || 'Não informado'}
+
+*DIAGNÓSTICO COMERCIAL*
+Situação atual: ${formData.get('situacao') || ''}
+Volume de leads: ${formData.get('volume') || ''}
+Cargo na empresa: ${formData.get('papel') || ''}
+Investimento disponível: ${formData.get('investimento') || ''}
+Disponibilidade: ${formData.get('compromisso') || ''}
+
+Aguardo o retorno. Obrigado!
+                `.trim();
+
+                if (whatsappLink) {
+                    whatsappLink.href = `https://wa.me/${destination}?text=${encodeURIComponent(message)}`;
+                }
+                if (formContent) formContent.hidden = true;
+                if (successMessage) {
+                    successMessage.hidden = false;
+                    successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+
+            const phoneInput = document.querySelector('#whatsapp');
+            if (phoneInput) {
+                phoneInput.addEventListener('input', () => {
+                    let value = phoneInput.value.replace(/\D/g, '').slice(0, 11);
+                    if (value.length > 10) {
+                        value = value.replace(/^(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3');
+                    } else if (value.length > 6) {
+                        value = value.replace(/^(\d{2})(\d{4})(\d{0,4})$/, '($1) $2-$3');
+                    } else if (value.length > 2) {
+                        value = value.replace(/^(\d{2})(\d{0,5})$/, '($1) $2');
+                    } else if (value.length > 0) {
+                        value = value.replace(/^(\d*)$/, '($1');
+                    }
+                    phoneInput.value = value;
+                });
+            }
+
+            const yearElement = document.querySelector('#year');
+            if (yearElement) yearElement.textContent = new Date().getFullYear();
+
+            showStep(1);
+        });
+    </script>
 </body>
 
 </html>
