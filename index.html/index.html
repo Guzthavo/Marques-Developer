@@ -4,80 +4,32 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description"
-        content="Criação de sites profissionais, landing pages e automação de processos para empresas. Organize seu atendimento, otimize tarefas e transforme visitantes em oportunidades. Solicite um diagnóstico.">
-    <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#0f172a">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="pt_BR">
-    <meta property="og:title" content="Criação de Sites e Automação de Processos para Empresas">
-    <meta property="og:description" content="Desenvolvimento de sites, landing pages e automação de processos para melhorar sua presença digital e organizar a operação comercial.">
-
-    <!-- Configure a URL absoluta da página quando publicar:
-    <link rel="canonical" href="https://www.seudominio.com.br/">
-    <meta property="og:url" content="https://www.seudominio.com.br/">
-    <meta property="og:image" content="https://www.seudominio.com.br/imagem-compartilhamento.jpg">
-    -->
 
     <title>Criação de Sites e Automação de Processos | Soluções Digitais</title>
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Por que minha empresa precisa de um site profissional?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Um site ajuda a apresentar a empresa, explicar seus serviços, fortalecer sua presença digital e oferecer um canal próprio para receber contatos e solicitações."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Qual é a diferença entre um site e uma landing page?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Um site geralmente reúne diferentes páginas e informações institucionais. Uma landing page é uma página focada em uma oferta ou ação específica, como solicitar um orçamento ou entrar em contato."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "O que pode ser automatizado em uma empresa?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Conforme a necessidade, podem ser automatizados avisos, encaminhamento de informações, organização de contatos, tarefas administrativas e integrações entre ferramentas."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Preciso ter um site antes de automatizar processos?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Não necessariamente. A automação pode ser planejada a partir dos processos existentes. Quando há captação de contatos pelo site, integrar os dois pode facilitar o fluxo de atendimento."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Como solicitar uma avaliação?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Preencha o formulário desta página e informe o que sua empresa precisa. As respostas serão organizadas para iniciar o contato pelo WhatsApp."
-          }
-        }
-      ]
-    }
-    </script>
+    <meta name="description"
+        content="Criação de sites profissionais, landing pages e automação de processos para empresas que desejam fortalecer sua presença digital e otimizar tarefas.">
 
-    <!-- Bootstrap e Ícones -->
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#172b4d">
+
+    <!-- Configure com o endereço definitivo da página -->
+    <link rel="canonical" href="https://www.seudominio.com.br/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Criação de Sites e Automação de Processos">
+    <meta property="og:description"
+        content="Desenvolvimento de sites profissionais e soluções de automação para empresas.">
+    <meta property="og:url" content="https://www.seudominio.com.br/">
+    <meta property="og:image" content="https://www.seudominio.com.br/imagens/compartilhamento.jpg">
+    <meta property="og:locale" content="pt_BR">
+
+    <!-- Bootstrap e ícones -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <style>
-        /* =====================================================
-           1. DESIGN SYSTEM & RESET
-        ===================================================== */
         :root {
             --color-primary: #2457a6;
             --color-primary-hover: #194582;
@@ -147,11 +99,9 @@
             font: inherit;
         }
 
-        /* =====================================================
-           2. HERO
-        ===================================================== */
+        /* HERO */
+
         .hero {
-            position: relative;
             display: flex;
             align-items: center;
             min-height: 490px;
@@ -171,7 +121,7 @@
         }
 
         .hero h1 {
-            max-width: 760px;
+            max-width: 800px;
             margin-top: 20px;
             color: #ffffff;
             font-size: clamp(2.4rem, 5vw, 3.8rem);
@@ -181,7 +131,7 @@
         }
 
         .hero p {
-            max-width: 650px;
+            max-width: 680px;
             margin-top: 22px;
             color: #d7e1ef;
             font-size: 17px;
@@ -204,9 +154,8 @@
             color: var(--color-dark);
         }
 
-        /* =====================================================
-           3. SEÇÕES & ESCADA DE VALOR
-        ===================================================== */
+        /* SEÇÕES */
+
         .section-title {
             margin-bottom: 12px;
             color: var(--color-dark);
@@ -216,12 +165,14 @@
         }
 
         .section-description {
-            max-width: 650px;
+            max-width: 700px;
             margin: 0 auto;
             color: var(--color-muted);
             font-size: 15px;
             line-height: 1.8;
         }
+
+        /* FUNIL */
 
         #escada {
             padding-top: 90px !important;
@@ -264,3 +215,1792 @@
             font-weight: 700;
             letter-spacing: 0.8px;
         }
+
+        .icon-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 54px;
+            height: 54px;
+            margin-top: 22px;
+            border-radius: var(--radius-md);
+            font-size: 23px;
+        }
+
+        .icon-box.free {
+            color: #16845b;
+            background: #eaf6f0;
+        }
+
+        .icon-box.entry {
+            color: #2457a6;
+            background: #edf3fc;
+        }
+
+        .icon-box.core {
+            color: #6953a6;
+            background: #f1eef9;
+        }
+
+        .icon-box.premium {
+            color: #a66b20;
+            background: #faf2e6;
+        }
+
+        .price {
+            margin: 22px 0;
+            color: var(--color-dark);
+            font-size: 23px;
+            font-weight: 750;
+        }
+
+        .feature-list {
+            padding: 0;
+            margin: 20px 0 28px;
+            list-style: none;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: var(--color-text);
+            font-size: 13px;
+        }
+
+        .feature-list i {
+            margin-top: 3px;
+            color: var(--color-success);
+            font-size: 14px;
+        }
+
+        .funnel-card .btn {
+            padding: 11px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .funnel-card.highlight {
+            border: 1px solid var(--color-primary);
+        }
+
+        .badge-popular {
+            position: absolute;
+            top: -12px;
+            right: 18px;
+            padding: 5px 12px;
+            color: #ffffff;
+            background: var(--color-primary);
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+
+        /* CONTEÚDO */
+
+        .content-section {
+            padding: 85px 0;
+            background: #ffffff;
+        }
+
+        .content-section h2 {
+            margin-bottom: 18px;
+        }
+
+        .content-section h3 {
+            margin-top: 30px;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .content-section p {
+            margin-bottom: 15px;
+            line-height: 1.85;
+        }
+
+        .content-section ul {
+            padding-left: 22px;
+            margin-bottom: 20px;
+        }
+
+        .content-section li {
+            margin-bottom: 9px;
+        }
+
+        /* ESTRATÉGIA */
+
+        .strategy-section {
+            padding: 90px 0;
+            background: #172b4d;
+        }
+
+        .strategy-box {
+            height: 100%;
+            padding: 32px 27px;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+
+        .strategy-box:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-4px);
+        }
+
+        .strategy-box > i {
+            color: #8eb5ed;
+            font-size: 27px;
+        }
+
+        .strategy-box h3 {
+            margin-top: 15px;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .strategy-box p {
+            margin-top: 10px;
+            color: #c4d0df;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* FORMULÁRIO */
+
+        #aplicacao {
+            padding-top: 90px !important;
+            padding-bottom: 90px !important;
+        }
+
+        .application {
+            overflow: hidden;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+        }
+
+        .application-header {
+            padding: 30px 35px;
+            background: #172b4d;
+        }
+
+        .application-header h3 {
+            color: #ffffff;
+            font-size: 21px;
+        }
+
+        .application-header p {
+            margin-top: 8px;
+            color: #c4d0df;
+            font-size: 13px;
+        }
+
+        #form-content {
+            padding: 35px !important;
+        }
+
+        .progress {
+            height: 7px;
+            background: #edf1f6;
+            border-radius: 20px;
+        }
+
+        .progress-bar {
+            background: var(--color-primary);
+            border-radius: 20px;
+            transition: width 0.35s ease;
+        }
+
+        .question {
+            margin-bottom: 22px !important;
+            color: var(--color-dark);
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .form-label {
+            margin-bottom: 8px;
+            color: var(--color-heading);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            min-height: 48px;
+            color: var(--color-heading);
+            background: #ffffff;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(36, 87, 166, 0.10);
+        }
+
+        .option-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            margin-bottom: 11px;
+            color: var(--color-text);
+            background: #ffffff;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            line-height: 1.6;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .option-card:hover {
+            background: #f6f9fe;
+            border-color: #b7cbea;
+        }
+
+        .option-card:has(input:checked) {
+            background: #f1f6fd;
+            border-color: var(--color-primary);
+        }
+
+        .option-card input {
+            margin-top: 5px;
+            accent-color: var(--color-primary);
+        }
+
+        #next-button,
+        #back-button {
+            min-height: 44px;
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        #next-button {
+            min-width: 155px;
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        #next-button:hover {
+            background: var(--color-primary-hover);
+        }
+
+        /* FAQ */
+
+        .faq-section {
+            padding: 85px 0;
+            background: #ffffff;
+        }
+
+        .faq-section .accordion-item {
+            margin-bottom: 12px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .faq-section .accordion-button {
+            padding: 20px;
+            color: var(--color-dark);
+            font-weight: 600;
+            box-shadow: none;
+        }
+
+        .faq-section .accordion-button:not(.collapsed) {
+            color: var(--color-primary);
+            background: #f1f6fd;
+        }
+
+        .faq-section .accordion-body {
+            color: var(--color-text);
+            line-height: 1.8;
+        }
+
+        footer {
+            padding: 27px 15px;
+            color: #aebbd0;
+            background: #10213b;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media (max-width: 767px) {
+            .hero {
+                min-height: auto;
+                padding: 75px 0;
+            }
+
+            .funnel-card p {
+                min-height: auto;
+            }
+
+            #form-content {
+                padding: 25px !important;
+            }
+
+            .application-header {
+                padding: 25px;
+            }
+        }
+    </style>
+
+    <!-- Dados estruturados: FAQ -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Por que minha empresa precisa de um site profissional?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Um site profissional ajuda a empresa a apresentar seus serviços, fortalecer sua presença digital, transmitir informações importantes e criar canais de contato com potenciais clientes."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "O que está incluído na criação de um site?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "O projeto pode incluir desenvolvimento responsivo, organização das páginas, formulários de contato, integração com WhatsApp e configurações técnicas iniciais de SEO."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "O que é automação de processos?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Automação de processos consiste em utilizar ferramentas e integrações para executar tarefas repetitivas, organizar informações e conectar etapas de um fluxo de trabalho."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "É possível integrar o site com WhatsApp e outros sistemas?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Sim. Dependendo das necessidades do projeto, o site pode ser integrado ao WhatsApp, formulários, ferramentas de atendimento, CRM e outros sistemas."
+                }
+            }
+        ]
+    }
+    </script>
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="container">
+            <span class="badge mb-3">Desenvolvimento web e automação</span>
+
+            <h1>Criação de sites e automação de processos para sua empresa</h1>
+
+            <p>
+                Desenvolvemos sites profissionais, landing pages e soluções
+                de automação para ajudar empresas a fortalecer sua presença
+                digital, organizar tarefas e melhorar seus processos.
+            </p>
+
+            <a class="btn btn-primary btn-lg mt-4 px-4" href="#escada">
+                Conheça nossas soluções
+                <i class="bi bi-arrow-down ms-1"></i>
+            </a>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ESCADA DE VALOR -->
+        <section id="escada" class="container py-5">
+
+            <div class="text-center mb-5">
+                <h2 class="section-title">Soluções digitais para cada etapa do seu negócio</h2>
+
+                <p class="section-description">
+                    Da análise inicial à implementação de soluções digitais,
+                    você pode encontrar o serviço adequado às necessidades
+                    da sua empresa.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- ETAPA 1 -->
+                <div class="col-md-6 col-xl-3">
+                    <article class="funnel-card">
+
+                        <span class="step-label">ETAPA 01 · ATRAÇÃO</span>
+
+                        <div class="icon-box free">
+                            <i class="bi bi-gift"></i>
+                        </div>
+
+                        <h3>Material gratuito</h3>
+
+                        <p>
+                            Um material prático para ajudar você a identificar
+                            oportunidades de melhoria na presença digital e
+                            nos processos da empresa.
+                        </p>
+
+                        <div class="price">Gratuito</div>
+
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill"></i> Checklist inicial</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Identificação de oportunidades</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Orientações iniciais</li>
+                        </ul>
+
+                        <a class="btn btn-outline-success w-100" href="#aplicacao">
+                            Quero começar
+                        </a>
+
+                    </article>
+                </div>
+
+                <!-- ETAPA 2 -->
+                <div class="col-md-6 col-xl-3">
+                    <article class="funnel-card">
+
+                        <span class="step-label">ETAPA 02 · CONSIDERAÇÃO</span>
+
+                        <div class="icon-box entry">
+                            <i class="bi bi-clipboard-data"></i>
+                        </div>
+
+                        <h3>Diagnóstico digital</h3>
+
+                        <p>
+                            Uma análise objetiva para entender o cenário atual
+                            da empresa e identificar melhorias que podem ser
+                            implementadas.
+                        </p>
+
+                        <div class="price">R$ 47–197</div>
+
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill"></i> Análise inicial</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Identificação de melhorias</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Plano de ação</li>
+                        </ul>
+
+                        <a class="btn btn-outline-primary w-100" href="#aplicacao">
+                            Solicitar análise
+                        </a>
+
+                    </article>
+                </div>
+
+                <!-- ETAPA 3 -->
+                <div class="col-md-6 col-xl-3">
+                    <article class="funnel-card highlight">
+
+                        <span class="badge-popular">SERVIÇO PRINCIPAL</span>
+
+                        <div class="icon-box core">
+                            <i class="bi bi-window"></i>
+                        </div>
+
+                        <h3>Criação de sites e landing pages</h3>
+
+                        <p>
+                            Desenvolvimento de páginas profissionais para
+                            apresentar sua empresa, divulgar serviços e
+                            facilitar o contato com potenciais clientes.
+                        </p>
+
+                        <div class="price">Sob consulta</div>
+
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill"></i> Sites responsivos</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Configurações iniciais de SEO</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Formulários e WhatsApp</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Integrações conforme o projeto</li>
+                        </ul>
+
+                        <a class="btn btn-primary w-100" href="#aplicacao">
+                            Quero criar meu site
+                        </a>
+
+                    </article>
+                </div>
+
+                <!-- ETAPA 4 -->
+                <div class="col-md-6 col-xl-3">
+                    <article class="funnel-card">
+
+                        <span class="step-label">ETAPA 04 · RECORRÊNCIA</span>
+
+                        <div class="icon-box premium">
+                            <i class="bi bi-robot"></i>
+                        </div>
+
+                        <h3>Automação de processos</h3>
+
+                        <p>
+                            Soluções para conectar ferramentas, organizar
+                            informações e automatizar tarefas repetitivas
+                            do dia a dia da empresa.
+                        </p>
+
+                        <div class="price">Sob consulta</div>
+
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill"></i> Integração entre sistemas</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Automação de tarefas</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Organização de informações</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Manutenção e melhorias</li>
+                        </ul>
+
+                        <a class="btn btn-outline-dark w-100" href="#aplicacao">
+                            Automatizar processos
+                        </a>
+
+                    </article>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONTEÚDO SEO -->
+        <section class="content-section">
+            <div class="container">
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-9">
+
+                        <h2 class="section-title">
+                            Criação de sites profissionais para empresas
+                        </h2>
+
+                        <p>
+                            Ter um site profissional é uma maneira de apresentar
+                            sua empresa na internet, disponibilizar informações
+                            sobre seus serviços e facilitar o contato com
+                            pessoas interessadas no que você oferece.
+                        </p>
+
+                        <p>
+                            Diferentemente de depender exclusivamente de redes
+                            sociais, um site permite organizar o conteúdo da
+                            empresa em um ambiente próprio, com páginas,
+                            formulários, informações comerciais e canais de
+                            atendimento.
+                        </p>
+
+                        <h3>O que um site profissional pode oferecer?</h3>
+
+                        <p>
+                            O desenvolvimento de um site deve considerar os
+                            objetivos da empresa e a experiência de quem acessa
+                            a página. Entre os recursos que podem fazer parte
+                            de um projeto estão:
+                        </p>
+
+                        <ul>
+                            <li>Layout adaptado para celulares, tablets e computadores.</li>
+                            <li>Páginas institucionais para apresentar a empresa e seus serviços.</li>
+                            <li>Formulários para receber solicitações de contato.</li>
+                            <li>Integração com WhatsApp e ferramentas de atendimento.</li>
+                            <li>Organização de conteúdo considerando boas práticas de SEO.</li>
+                            <li>Integração com ferramentas externas, conforme a necessidade.</li>
+                        </ul>
+
+                        <h3>Desenvolvimento de landing pages</h3>
+
+                        <p>
+                            Uma landing page é uma página criada com um objetivo
+                            específico, como apresentar um serviço, divulgar
+                            uma oferta ou receber contatos de potenciais clientes.
+                        </p>
+
+                        <p>
+                            Sua estrutura pode incluir apresentação da oferta,
+                            benefícios, informações relevantes, perguntas
+                            frequentes e um formulário de conversão.
+                        </p>
+
+                        <h3>O que é automação de processos?</h3>
+
+                        <p>
+                            A automação de processos utiliza ferramentas e
+                            integrações para executar atividades repetitivas
+                            com menos intervenção manual. Isso pode ajudar
+                            empresas a organizar informações, conectar
+                            sistemas e estruturar fluxos de trabalho.
+                        </p>
+
+                        <p>
+                            Um processo automatizado pode, por exemplo,
+                            encaminhar informações de um formulário para
+                            uma planilha, notificar uma equipe ou conectar
+                            diferentes ferramentas utilizadas pela empresa.
+                        </p>
+
+                        <h3>Exemplos de processos que podem ser automatizados</h3>
+
+                        <ul>
+                            <li>Recebimento e organização de contatos.</li>
+                            <li>Envio de notificações e mensagens automáticas.</li>
+                            <li>Transferência de informações entre sistemas.</li>
+                            <li>Atualização de registros e planilhas.</li>
+                            <li>Organização de solicitações e tarefas internas.</li>
+                            <li>Integração entre formulários, CRM e ferramentas de atendimento.</li>
+                        </ul>
+
+                        <h3>Sites e automações trabalhando juntos</h3>
+
+                        <p>
+                            Um site pode ser o ponto de entrada de informações
+                            de uma empresa. Quando conectado a ferramentas
+                            de automação, ele também pode participar de um
+                            fluxo de trabalho mais organizado.
+                        </p>
+
+                        <p>
+                            Por exemplo, uma pessoa pode preencher um formulário
+                            no site e as informações podem ser encaminhadas
+                            automaticamente para uma ferramenta de gestão,
+                            uma planilha ou um sistema de atendimento.
+                        </p>
+
+                        <p>
+                            A escolha das integrações depende dos objetivos,
+                            das ferramentas utilizadas e das necessidades
+                            de cada negócio.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ESTRATÉGIA -->
+        <section class="strategy-section">
+            <div class="container">
+
+                <div class="text-center mb-5">
+                    <h2 class="section-title text-white">
+                        Como funciona o desenvolvimento das soluções
+                    </h2>
+
+                    <p class="text-white-50 mb-0">
+                        Um processo organizado para entender, planejar e
+                        implementar as necessidades do seu negócio.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-md-4">
+                        <div class="strategy-box">
+                            <i class="bi bi-search"></i>
+
+                            <h3>1. Entendimento</h3>
+
+                            <p>
+                                Identificamos os objetivos da empresa,
+                                os problemas existentes e as necessidades
+                                do projeto.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="strategy-box">
+                            <i class="bi bi-code-slash"></i>
+
+                            <h3>2. Desenvolvimento</h3>
+
+                            <p>
+                                Planejamos e desenvolvemos o site ou a
+                                automação considerando os requisitos
+                                definidos para o projeto.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="strategy-box">
+                            <i class="bi bi-gear"></i>
+
+                            <h3>3. Implementação</h3>
+
+                            <p>
+                                Realizamos os ajustes, verificações e
+                                integrações necessárias para disponibilizar
+                                a solução.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- FORMULÁRIO -->
+        <section id="aplicacao" class="container py-5">
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8 col-xl-7">
+
+                    <div class="text-center mb-4">
+
+                        <h2 class="section-title">
+                            Vamos conversar sobre seu projeto?
+                        </h2>
+
+                        <p class="section-description">
+                            Responda às etapas abaixo para que possamos
+                            entender melhor as necessidades da sua empresa.
+                        </p>
+
+                    </div>
+
+                    <div class="application">
+
+                        <div class="application-header">
+
+                            <h3 class="h4 fw-bold mb-2">
+                                Formulário de contato
+                            </h3>
+
+                            <p>
+                                Leva poucos minutos. Suas respostas serão
+                                organizadas em uma mensagem para nosso
+                                atendimento.
+                            </p>
+
+                        </div>
+
+                        <div id="form-content" class="p-4 p-md-5">
+
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+
+                                <span class="step-label" id="step-label">
+                                    ETAPA 1 DE 7
+                                </span>
+
+                                <span class="step-label" id="step-percent">
+                                    0%
+                                </span>
+
+                            </div>
+
+                            <div
+                                class="progress mb-4"
+                                role="progressbar"
+                                aria-label="Progresso do formulário"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                                aria-valuenow="0"
+                            >
+                                <div
+                                    id="progress-bar"
+                                    class="progress-bar"
+                                    style="width:0%"
+                                ></div>
+                            </div>
+
+                            <form id="lead-form" novalidate>
+
+                                <!-- ETAPA 1 -->
+                                <div class="form-step" data-step="1">
+
+                                    <h4 class="question mb-3">
+                                        Como podemos entrar em contato com você?
+                                    </h4>
+
+                                    <div class="mb-3">
+
+                                        <label class="form-label" for="nome">
+                                            Seu nome
+                                        </label>
+
+                                        <input
+                                            class="form-control"
+                                            id="nome"
+                                            name="nome"
+                                            autocomplete="name"
+                                            required
+                                        >
+
+                                    </div>
+
+                                    <div>
+
+                                        <label class="form-label" for="whatsapp">
+                                            WhatsApp com DDD
+                                        </label>
+
+                                        <input
+                                            class="form-control"
+                                            id="whatsapp"
+                                            name="whatsapp"
+                                            inputmode="tel"
+                                            autocomplete="tel"
+                                            placeholder="(00) 00000-0000"
+                                            required
+                                        >
+
+                                    </div>
+
+                                </div>
+
+                                <!-- ETAPA 2 -->
+                                <div class="form-step" data-step="2" hidden>
+
+                                    <h4 class="question mb-3">
+                                        Qual é o nome da sua empresa?
+                                    </h4>
+
+                                    <div class="mb-3">
+
+                                        <label class="form-label" for="empresa">
+                                            Nome da empresa
+                                        </label>
+
+                                        <input
+                                            class="form-control"
+                                            id="empresa"
+                                            name="empresa"
+                                            required
+                                        >
+
+                                    </div>
+
+                                    <div>
+
+                                        <label class="form-label" for="presenca">
+                                            Instagram ou site (se tiver)
+                                        </label>
+
+                                        <input
+                                            class="form-control"
+                                            id="presenca"
+                                            name="presenca"
+                                            placeholder="@empresa ou https://..."
+                                        >
+
+                                    </div>
+
+                                </div>
+
+                                <!-- ETAPA 3 -->
+                                <div class="form-step" data-step="3" hidden>
+
+                                    <h4 class="question mb-3">
+                                        Qual situação mais se parece com a realidade da sua empresa?
+                                    </h4>
+
+                                    <label class="option-card">
+                                        <input
+                                            type="radio"
+                                            name="situacao"
+                                            value="Preciso criar um site profissional"
+                                            required
+                                        >
+                                        <span>
+                                            Preciso criar um site profissional
+                                        </span>
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input
+                                            type="radio"
+                                            name="situacao"
+                                            value="Preciso de uma landing page"
+                                        >
+                                        <span>
+                                            Preciso de uma landing page
+                                        </span>
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input
+                                            type="radio"
+                                            name="situacao"
+                                            value="Tenho um site e preciso de melhorias"
+                                        >
+                                        <span>
+                                            Tenho um site e preciso de melhorias
+                                        </span>
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input
+                                            type="radio"
+                                            name="situacao"
+                                            value="Preciso automatizar processos"
+                                        >
+                                        <span>
+                                            Preciso automatizar processos
+                                        </span>
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input
+                                            type="radio"
+                                            name="situacao"
+                                            value="Preciso de um site e automações"
+                                        >
+                                        <span>
+                                            Preciso de um site e automações
+                                        </span>
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input
+                                            type="radio"
+                                            name="situacao"
+                                            value="Ainda estou avaliando as possibilidades"
+                                        >
+                                        <span>
+                                            Ainda estou avaliando as possibilidades
+                                        </span>
+                                    </label>
+
+                                </div>
+
+                                <!-- ETAPA 4 -->
+                                <div class="form-step" data-step="4" hidden>
+
+                                    <h4 class="question mb-3">
+                                        Quantos leads ou mensagens sua empresa recebe por semana?
+                                    </h4>
+
+                                    <label class="option-card">
+                                        <input
+                                            type="radio"
+                                            name="volume"
+                                            value="Menos de 10 por semana"
+                                            required
+                                        >
+                                        <span>Menos de 10 por semana</span>
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input
+                                            type="radio"
+                                            name="volume"
+                                            value="De 10 a 50 por semana"
+                                        >
+                                        <span>De 10 a 50 por semana</span>
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input
+                                            type="radio"
+                                            name="volume"
+                                            value="Mais de 50 por semana"
+                                        >
+                                        <span>Mais de 50 por semana</span>
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input
+                                            type="radio"
+                                            name="volume"
+                                            value="Ainda não tenho esse fluxo"
+                                        >
+                                        <span>Ainda não tenho esse fluxo</span>
+                                    </label>
+
+                                </div>
+
+                                <!-- ETAPA 5 -->
+                                <div class="form-step" data-step="5" hidden>
+
+                                    <h4 class="question mb-3">
+                                        Qual é seu papel na empresa?
+                                    </h4>
+
+                                    <label class="option-card">
+                                        <input
+                                            type="radio"
+                                            name="papel"
+                                            value="Proprietário(a) ou sócio(a)"
+                                            required
+                                        >
+                                        <span>Proprietário(a) ou sócio(a)</span>
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input
+                                            type="radio"
+                                            name="papel"
+                                            value="Gerente ou diretor(a)"
+                                        >
+                                        <span>Gerente ou diretor(a)</span>
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input
+                                            type="radio"
+                                            name="papel"
+                                            value="Colaborador(a)"
+                                        >
+                                        <span>Colaborador(a)</span>
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input
+                                            type="radio"
+                                            name="papel"
+                                            value="Estou pesquisando para outra pessoa"
+                                        >
+                                        <span>Estou pesquisando para outra pessoa</span>
+                                    </label>
+
+                                </div>
+
+                                <!-- ETAPA 6 -->
+                                <div class="form-step" data-step="6" hidden>
+
+                                    <h4 class="question mb-3">
+                                        Qual faixa de investimento considera possível neste momento?
+                                    </h4>
+
+                                    <label class="option-card">
+                                        <input
+                                            type="radio"
+                                            name="investimento"
+                                            value="Até R$ 1.000"
+                                            required
+                                        >
+                                        <span>Até R$ 1.000</span>
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input
+                                            type="radio"
+                                            name="investimento"
+                                            value="De R$ 1.500 a R$ 3.500"
+                                        >
+                                        <span>De R$ 1.500 a R$ 3.500</span>
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input
+                                            type="radio"
+                                            name="investimento"
+                                            value="Acima de R$ 3.500"
+                                        >
+                                        <span>Acima de R$ 3.500</span>
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input
+                                            type="radio"
+                                            name="investimento"
+                                            value="Ainda não sei"
+                                        >
+                                        <span>Ainda não sei</span>
+                                    </label>
+
+                                </div>
+
+                                <!-- ETAPA 7 -->
+                                <div class="form-step" data-step="7" hidden>
+
+                                    <h4 class="question mb-3">
+                                        Você tem disponibilidade para conversar sobre o projeto?
+                                    </h4>
+
+                                    <label class="option-card">
+                                        <input
+                                            type="radio"
+                                            name="compromisso"
+                                            value="Sim, tenho disponibilidade"
+                                            required
+                                        >
+                                        <span>Sim, tenho disponibilidade</span>
+                                    </label>
+
+                                    <label class="option-card">
+                                        <input
+                                            type="radio"
+                                            name="compromisso"
+                                            value="Não tenho disponibilidade neste momento"
+                                        >
+                                        <span>Não tenho disponibilidade neste momento</span>
+                                    </label>
+
+                                    <div class="form-text mt-3">
+                                        Ao enviar, você concorda em compartilhar
+                                        essas informações para que possamos
+                                        retornar sobre sua solicitação.
+                                    </div>
+
+                                </div>
+
+                                <div
+                                    id="form-error"
+                                    class="alert alert-danger mt-3"
+                                    role="alert"
+                                    hidden
+                                ></div>
+
+                                <div class="d-flex justify-content-between gap-3 mt-4">
+
+                                    <button
+                                        type="button"
+                                        id="back-button"
+                                        class="btn btn-outline-secondary px-4"
+                                        disabled
+                                    >
+                                        <i class="bi bi-arrow-left"></i>
+                                        Voltar
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        id="next-button"
+                                        class="btn btn-primary px-4"
+                                    >
+                                        Próxima etapa
+                                        <i class="bi bi-arrow-right"></i>
+                                    </button>
+
+                                </div>
+
+                            </form>
+                        </div>
+
+                        <!-- SUCESSO -->
+                        <div id="success-message" class="p-5 text-center" hidden>
+
+                            <i class="bi bi-check-circle-fill text-success display-3"></i>
+
+                            <h3 class="fw-bold mt-3">
+                                Solicitação preparada!
+                            </h3>
+
+                            <p class="text-secondary">
+                                Clique abaixo para enviar suas respostas pelo WhatsApp.
+                            </p>
+
+                            <a
+                                id="whatsapp-link"
+                                class="btn btn-success mt-3 px-4 py-2 fw-semibold"
+                                href="#"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <i class="bi bi-whatsapp me-2"></i>
+                                Abrir WhatsApp
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <p class="small text-secondary text-center mt-3">
+                        As respostas não são armazenadas neste formulário.
+                        O envio é feito por meio do WhatsApp configurado.
+                    </p>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq-section">
+            <div class="container">
+
+                <div class="text-center mb-5">
+
+                    <h2 class="section-title">
+                        Perguntas frequentes
+                    </h2>
+
+                    <p class="section-description">
+                        Tire suas dúvidas sobre criação de sites e automação
+                        de processos.
+                    </p>
+
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-9">
+
+                        <div class="accordion" id="faqAccordion">
+
+                            <div class="accordion-item">
+
+                                <h3 class="accordion-header">
+                                    <button
+                                        class="accordion-button"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#faq1"
+                                        aria-expanded="true"
+                                    >
+                                        Por que minha empresa precisa de um site profissional?
+                                    </button>
+                                </h3>
+
+                                <div
+                                    id="faq1"
+                                    class="accordion-collapse collapse show"
+                                    data-bs-parent="#faqAccordion"
+                                >
+                                    <div class="accordion-body">
+                                        Um site profissional ajuda a apresentar
+                                        sua empresa, divulgar seus serviços,
+                                        organizar informações e oferecer um
+                                        canal próprio de contato com potenciais
+                                        clientes.
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="accordion-item">
+
+                                <h3 class="accordion-header">
+                                    <button
+                                        class="accordion-button collapsed"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#faq2"
+                                        aria-expanded="false"
+                                    >
+                                        Qual é a diferença entre site e landing page?
+                                    </button>
+                                </h3>
+
+                                <div
+                                    id="faq2"
+                                    class="accordion-collapse collapse"
+                                    data-bs-parent="#faqAccordion"
+                                >
+                                    <div class="accordion-body">
+                                        Um site pode reunir várias páginas e
+                                        informações institucionais. Já uma
+                                        landing page é uma página focada em
+                                        um objetivo específico, como apresentar
+                                        um serviço ou receber contatos.
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="accordion-item">
+
+                                <h3 class="accordion-header">
+                                    <button
+                                        class="accordion-button collapsed"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#faq3"
+                                        aria-expanded="false"
+                                    >
+                                        O que é automação de processos?
+                                    </button>
+                                </h3>
+
+                                <div
+                                    id="faq3"
+                                    class="accordion-collapse collapse"
+                                    data-bs-parent="#faqAccordion"
+                                >
+                                    <div class="accordion-body">
+                                        É o uso de ferramentas e integrações
+                                        para executar tarefas repetitivas,
+                                        organizar informações e conectar
+                                        diferentes etapas de um fluxo de trabalho.
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="accordion-item">
+
+                                <h3 class="accordion-header">
+                                    <button
+                                        class="accordion-button collapsed"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#faq4"
+                                        aria-expanded="false"
+                                    >
+                                        É possível integrar o site com WhatsApp?
+                                    </button>
+                                </h3>
+
+                                <div
+                                    id="faq4"
+                                    class="accordion-collapse collapse"
+                                    data-bs-parent="#faqAccordion"
+                                >
+                                    <div class="accordion-body">
+                                        Sim. É possível adicionar botões de
+                                        contato, formulários e integrações
+                                        com ferramentas externas, conforme
+                                        as características do projeto.
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="accordion-item">
+
+                                <h3 class="accordion-header">
+                                    <button
+                                        class="accordion-button collapsed"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#faq5"
+                                        aria-expanded="false"
+                                    >
+                                        Um site já fica automaticamente na primeira página do Google?
+                                    </button>
+                                </h3>
+
+                                <div
+                                    id="faq5"
+                                    class="accordion-collapse collapse"
+                                    data-bs-parent="#faqAccordion"
+                                >
+                                    <div class="accordion-body">
+                                        Não. O desenvolvimento pode incluir
+                                        configurações técnicas e boas práticas
+                                        de SEO, mas o posicionamento depende
+                                        de diversos fatores, como qualidade
+                                        do conteúdo, concorrência, relevância,
+                                        indexação e autoridade do site.
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer>
+        © <span id="year"></span> · Criação de Sites e Automação de Processos
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Lógica do formulário -->
+    <script>
+        'use strict';
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const CONFIG = {
+                // Número de destino com DDI + DDD + telefone.
+                whatsappDestino: '55 61999823376'
+            };
+
+            const form = document.querySelector('#lead-form');
+
+            if (!form) return;
+
+            const steps = [...form.querySelectorAll('.form-step')];
+            const totalSteps = steps.length;
+
+            const nextButton = document.querySelector('#next-button');
+            const backButton = document.querySelector('#back-button');
+
+            const stepLabel = document.querySelector('#step-label');
+            const stepPercent = document.querySelector('#step-percent');
+            const progressBar = document.querySelector('#progress-bar');
+
+            const progressContainer = document.querySelector('.progress');
+
+            const formError = document.querySelector('#form-error');
+            const formContent = document.querySelector('#form-content');
+            const successMessage = document.querySelector('#success-message');
+            const whatsappLink = document.querySelector('#whatsapp-link');
+
+            let currentStep = 1;
+
+            /*
+             * ATUALIZAÇÃO DO FORMULÁRIO
+             *
+             * Etapa 1 = 0%
+             * Etapa 2 = 14%
+             * Etapa 3 = 29%
+             * Etapa 4 = 43%
+             * Etapa 5 = 57%
+             * Etapa 6 = 71%
+             * Etapa 7 = 86%
+             * Conclusão = 100%
+             */
+
+            function updateProgress(percentage) {
+
+                if (stepPercent) {
+                    stepPercent.textContent = `${percentage}%`;
+                }
+
+                if (progressBar) {
+                    progressBar.style.width = `${percentage}%`;
+                }
+
+                if (progressContainer) {
+                    progressContainer.setAttribute(
+                        'aria-valuenow',
+                        percentage
+                    );
+                }
+            }
+
+            function showStep(step) {
+
+                currentStep = step;
+
+                steps.forEach(element => {
+                    element.hidden =
+                        Number(element.dataset.step) !== currentStep;
+                });
+
+                /*
+                 * CORREÇÃO:
+                 * O cálculo subtrai 1 para começar em 0%.
+                 * A primeira etapa não representa progresso concluído.
+                 */
+
+                const percentage = Math.round(
+                    ((currentStep - 1) / totalSteps) * 100
+                );
+
+                if (stepLabel) {
+                    stepLabel.textContent =
+                        `ETAPA ${currentStep} DE ${totalSteps}`;
+                }
+
+                updateProgress(percentage);
+
+                if (backButton) {
+                    backButton.disabled = currentStep === 1;
+                }
+
+                if (nextButton) {
+
+                    nextButton.innerHTML =
+                        currentStep === totalSteps
+                            ? 'Finalizar <i class="bi bi-check-lg"></i>'
+                            : 'Próxima etapa <i class="bi bi-arrow-right"></i>';
+
+                }
+
+                hideError();
+
+                if (currentStep > 1) {
+
+                    const activeStep = steps.find(
+                        element =>
+                            Number(element.dataset.step) === currentStep
+                    );
+
+                    const firstInput = activeStep?.querySelector(
+                        'input:not([type="radio"])'
+                    );
+
+                    if (firstInput) {
+                        firstInput.focus();
+                    }
+                }
+            }
+
+            function showError(message) {
+
+                if (formError) {
+                    formError.textContent = message;
+                    formError.hidden = false;
+                }
+            }
+
+            function hideError() {
+
+                if (formError) {
+                    formError.textContent = '';
+                    formError.hidden = true;
+                }
+            }
+
+            form.addEventListener('input', () => {
+
+                if (formError && !formError.hidden) {
+                    hideError();
+                }
+
+            });
+
+            function validateStep() {
+
+                const activeStep = steps.find(
+                    element =>
+                        Number(element.dataset.step) === currentStep
+                );
+
+                if (!activeStep) return false;
+
+                const requiredInputs =
+                    activeStep.querySelectorAll('[required]');
+
+                for (const input of requiredInputs) {
+
+                    if (input.type === 'radio') {
+
+                        const radioGroup =
+                            activeStep.querySelectorAll(
+                                `input[name="${input.name}"]`
+                            );
+
+                        const checked = [...radioGroup].some(
+                            radio => radio.checked
+                        );
+
+                        if (!checked) {
+
+                            showError(
+                                'Selecione uma das opções para continuar.'
+                            );
+
+                            return false;
+                        }
+
+                        continue;
+                    }
+
+                    if (!input.value.trim()) {
+
+                        showError(
+                            'Preencha todos os campos obrigatórios.'
+                        );
+
+                        input.focus();
+
+                        return false;
+                    }
+                }
+
+                const whatsappInput =
+                    activeStep.querySelector('#whatsapp');
+
+                if (whatsappInput) {
+
+                    const digits =
+                        whatsappInput.value.replace(/\D/g, '');
+
+                    if (digits.length < 10 || digits.length > 11) {
+
+                        showError(
+                            'Informe um WhatsApp válido com DDD.'
+                        );
+
+                        whatsappInput.focus();
+
+                        return false;
+                    }
+                }
+
+                hideError();
+
+                return true;
+            }
+
+            function handleNext() {
+
+                if (!validateStep()) return;
+
+                if (currentStep < totalSteps) {
+
+                    showStep(currentStep + 1);
+
+                } else {
+
+                    finishForm();
+
+                }
+            }
+
+            form.addEventListener('submit', event => {
+
+                event.preventDefault();
+
+                handleNext();
+
+            });
+
+            if (nextButton) {
+                nextButton.addEventListener('click', handleNext);
+            }
+
+            if (backButton) {
+
+                backButton.addEventListener('click', () => {
+
+                    if (currentStep > 1) {
+                        showStep(currentStep - 1);
+                    }
+
+                });
+
+            }
+
+            function finishForm() {
+
+                const formData = new FormData(form);
+
+                const destination =
+                    CONFIG.whatsappDestino.replace(/\D/g, '');
+
+                if (!/^\d{12,13}$/.test(destination)) {
+
+                    showError(
+                        'O número de WhatsApp de destino não está configurado corretamente.'
+                    );
+
+                    return;
+                }
+
+                const message = `
+Olá! Gostaria de solicitar informações sobre um projeto.
+
+*DADOS DO CONTATO*
+Nome: ${formData.get('nome') || ''}
+WhatsApp: ${formData.get('whatsapp') || ''}
+
+*DADOS DA EMPRESA*
+Empresa: ${formData.get('empresa') || ''}
+Instagram/Site: ${formData.get('presenca') || 'Não informado'}
+
+*NECESSIDADE DO PROJETO*
+Situação atual: ${formData.get('situacao') || ''}
+Volume de leads: ${formData.get('volume') || ''}
+Cargo na empresa: ${formData.get('papel') || ''}
+Investimento disponível: ${formData.get('investimento') || ''}
+Disponibilidade: ${formData.get('compromisso') || ''}
+
+Aguardo o retorno. Obrigado!
+                `.trim();
+
+                if (whatsappLink) {
+
+                    whatsappLink.href =
+                        `https://wa.me/${destination}?text=${encodeURIComponent(message)}`;
+
+                }
+
+                /*
+                 * Ao concluir, o progresso passa a 100%.
+                 */
+
+                updateProgress(100);
+
+                if (stepLabel) {
+                    stepLabel.textContent = 'FORMULÁRIO CONCLUÍDO';
+                }
+
+                if (formContent) {
+                    formContent.hidden = true;
+                }
+
+                if (successMessage) {
+
+                    successMessage.hidden = false;
+
+                    successMessage.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+
+                }
+            }
+
+            /* MÁSCARA DO TELEFONE */
+
+            const phoneInput =
+                document.querySelector('#whatsapp');
+
+            if (phoneInput) {
+
+                phoneInput.addEventListener('input', () => {
+
+                    let value = phoneInput.value
+                        .replace(/\D/g, '')
+                        .slice(0, 11);
+
+                    if (value.length > 10) {
+
+                        value = value.replace(
+                            /^(\d{2})(\d{5})(\d{4})$/,
+                            '($1) $2-$3'
+                        );
+
+                    } else if (value.length > 6) {
+
+                        value = value.replace(
+                            /^(\d{2})(\d{4})(\d{0,4})$/,
+                            '($1) $2-$3'
+                        );
+
+                    } else if (value.length > 2) {
+
+                        value = value.replace(
+                            /^(\d{2})(\d{0,5})$/,
+                            '($1) $2'
+                        );
+
+                    } else if (value.length > 0) {
+
+                        value = value.replace(
+                            /^(\d*)$/,
+                            '($1'
+                        );
+
+                    }
+
+                    phoneInput.value = value;
+
+                });
+
+            }
+
+            /* ANO AUTOMÁTICO NO RODAPÉ */
+
+            const yearElement =
+                document.querySelector('#year');
+
+            if (yearElement) {
+                yearElement.textContent =
+                    new Date().getFullYear();
+            }
+
+            /* INICIALIZAÇÃO */
+
+            showStep(1);
+
+        });
+    </script>
+
+</body>
+</html>
